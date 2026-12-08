@@ -1,0 +1,53 @@
+{
+  "tags": [
+    {
+      "tag": "HSP1_DISCH_FLOW",
+      "description": "HS Pump 1 Discharge Flow",
+      "equip_code": "P-HS-01",
+      "unit": "MGD",
+      "facility": "WTP"
+    },
+    {
+      "tag": "HSP2_DISCH_FLOW",
+      "description": "HS Pump 2 Discharge Flow",
+      "equip_code": "P-HS-02",
+      "unit": "MGD",
+      "facility": "WTP"
+    },
+    {
+      "tag": "HSP_HDR_PRESS",
+      "description": "High Service Pump Header Pressure",
+      "equip_code": "P-HS-HDR",
+      "unit": "psi",
+      "facility": "WTP"
+    },
+    {
+      "tag": "RWP_A_RUN",
+      "description": "Raw Water Pump A Running",
+      "equip_code": "RWPA",
+      "unit": "bool",
+      "facility": "WTP"
+    },
+    {
+      "tag": "BLWR1_AIR_FLOW",
+      "description": "Blower 1 Air Flow",
+      "equip_code": "BLWR-1",
+      "unit": "scfm",
+      "facility": "WRF"
+    },
+    {
+      "tag": "EFF_FLOW_MGD",
+      "description": "Effluent Flow",
+      "equip_code": "EFF-MTR",
+      "unit": "MGD",
+      "facility": "WRF"
+    },
+    {
+      "tag": "GEN1_KW",
+      "description": "Emergency Generator Real Power",
+      "equip_code": "GEN-1",
+      "unit": "kW",
+      "facility": "WTP"
+    }
+  ]
+}

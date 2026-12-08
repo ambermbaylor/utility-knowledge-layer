@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Copyright 2026 utility-knowledge-layer contributors
+#
+# Conceptual alignments only. This file does not owl:import any external
+# ontology and does not copy standard text. See docs/standards-alignment.md.
+
+@prefix uo: <https://w3id.org/utility-knowledge-layer/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+uo:Facility uo:alignmentNote "ISA-95 equipment hierarchy, site level: conceptual only. The ISA-95 text is copyrighted and is not copied." .
+
+uo:Asset uo:alignmentNote "ISA-95 equipment at work-center or work-unit level, and ISA-5.1 instrument identification for historian tags: conceptual only. Those standards are copyrighted and are not copied. schema.org Product is a loose cousin; schema.org is CC BY-SA 4.0, so its term definitions are not copied and its ontology is not imported." .
+
+uo:Location uo:alignmentNote "OGC WaterML 2.0 sampling feature and monitoring point, conceptually. The WaterML XML schemas are not vendored. schema.org Place is named only; schema.org is CC BY-SA 4.0 and is not imported." .
+
+uo:Sample uo:alignmentNote "OGC WaterML 2.0 collection and sampling concepts, by name only." .
+
+uo:Measurement uo:alignmentNote "OGC WaterML 2.0 observation result, conceptually. Unit strings such as mg/L are QUDT-friendly labels. QUDT (CC BY 4.0) is not imported." .
+
+uo:WorkOrder uo:alignmentNote "ISA-95 operations schedule and work definition, conceptually and only at the level of 'a unit of work with a status'. No ISA text is copied." .
+
+uo:Person uo:alignmentNote "ISA-95 personnel model and schema.org Person, by name only. schema.org is not imported." .
+
+uo:Role uo:alignmentNote "ISA-95 personnel class / role, conceptually. The sample data uses roles and does not name people." .
+
+uo:Vendor uo:alignmentNote "schema.org Organization, by name only. schema.org is CC BY-SA 4.0 and is not imported." .
+
+uo:Document uo:alignmentNote "schema.org CreativeWork, by name only. schema.org is not imported." .
+
+uo:SourceRecord uo:alignedWith <http://www.w3.org/ns/prov#Entity> ;
+    uo:alignmentNote "PROV-O Entity. PROV-O is used by reference under the W3C Software and Document License. It is not imported, so the graph stays loadable offline." .
+
+uo:pulledAt uo:alignedWith <http://www.w3.org/ns/prov#generatedAtTime> ;
+    uo:alignmentNote "The pull time is the time this snapshot of a source record was generated." .
+
+uo:contentHash uo:alignmentNote "A checksum of the pulled fields. PROV-O has no single required checksum property; we keep our own and cite the source file." .
+
+uo:CandidateMatch uo:alignmentNote "Intentionally not owl:sameAs and not skos:exactMatch. Those predicates would be too easy to read as a finished identity decision. Acceptance is recorded with uo:crosswalkSameAs in the query graph and in the crosswalk files." .
+
+uo:crosswalkSameAs uo:alignmentNote "Not owl:sameAs. Not transitive. Exists so a query can show an accepted identity without rewriting the ontology and without asking a reasoner to close over a bad link." .

@@ -1,0 +1,7 @@
+asset_id,asset_name,asset_type,location_text,facility_code,status,vendor_id,install_year
+AST-10441,High Service Pump #1,pump,High Service Pump Station,FAC-WTP,active,V-100,2004
+AST-10442,High Service Pump #2,pump,High Service Pump Station,FAC-WTP,active,V-100,2004
+AST-2201,Raw Wtr Pump A,pump,Raw Water Intake,FAC-WTP,active,V-118,1998
+AST-5510,Aeration Blower No. 1,blower,Aeration Basin 1,FAC-WRF,active,V-240,2012
+AST-3300,Effluent Flow Meter,meter,WRF Outfall Vault,FAC-WRF,active,V-301,2016
+AST-4412,Secondary Clarifier #2 Drive,clarifier,Secondary Clarifier 2,FAC-WRF,active,,2001

@@ -1,0 +1,96 @@
+{
+ "_comment": "Template for a new utility. Copy, fill from the permit's Fact Sheet (facility description), Attachment C (sequence) and Table E-1 (monitoring locations), then run generate_cmms.py --train this.json --out out/mine",
+ "key": "mine",
+ "short": "ABC",
+ "site": "Example Utility WRF",
+ "order": "R?-YYYY-NNNN",
+ "npdes": "CA0000000",
+ "wdid": "",
+ "ciwqs_place_id": "",
+ "esmr_facility_place_id": "",
+ "regional_board": "",
+ "order_url": "",
+ "adopted": "YYYY-MM-DD",
+ "effective": "YYYY-MM-DD",
+ "expires": "YYYY-MM-DD",
+ "flows": {
+  "design_adwf_mgd": 5.0
+ },
+ "era": {
+  "plant": [
+   1995,
+   2005
+  ],
+  "upgrade": [
+   2015,
+   2020
+  ]
+ },
+ "source_pdf": "example.pdf",
+ "diagram_pages": [],
+ "diagram_note": "",
+ "units": [
+  {
+   "id": "ABC-U01",
+   "area": "PRE",
+   "name": "Bar screens",
+   "kind": "screen",
+   "count": 2,
+   "count_basis": "stated|diagram|assumed",
+   "size": null,
+   "note": null,
+   "status": "Active|Retired|Planned",
+   "monitoring_points": [
+    "INF-001"
+   ],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 1,
+    "page_label": "F-4",
+    "snippet": "text on that page"
+   }
+  }
+ ],
+ "monitoring": [
+  {
+   "code": "INF-001",
+   "type": "Influent",
+   "description": "",
+   "process_area": "PRE",
+   "cite_pdf_page": 1
+  }
+ ],
+ "kinds_available": [
+  "screen",
+  "grit",
+  "pri_clarifier",
+  "aeration",
+  "sec_clarifier",
+  "mle_bioreactor",
+  "membrane",
+  "uv",
+  "chlor_disinf",
+  "dechlor",
+  "filter",
+  "reaeration",
+  "pump_station",
+  "thickener",
+  "digester",
+  "press",
+  "odor",
+  "pond",
+  "storage_tank",
+  "outfall"
+ ],
+ "areas": [
+  "PRE",
+  "PRI",
+  "BIO",
+  "TERT",
+  "DIS",
+  "OUT",
+  "REC",
+  "STO",
+  "SOL"
+ ]
+}

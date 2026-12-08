@@ -1,0 +1,3 @@
+limit_id,permit_id,parameter_name,point_code,point_description,min_value,max_value,unit,statistic
+LIM-1,P-DW-100,Total residual chlorine,SP-FW-01,Finished water entry point,0.20,4.0,mg/L,residual
+LIM-2,P-WW-19,Total residual chlorine,SP-EFF-01,Outfall 001 effluent,,0.019,mg/L,daily_max

@@ -1,0 +1,33 @@
+{
+  "features": [
+    {
+      "gis_id": "FAC_WTP",
+      "name": "Brindleglass Water Plant",
+      "kind": "water_treatment_plant",
+      "lon": "0.000",
+      "lat": "0.000"
+    },
+    {
+      "gis_id": "FAC_HSPS",
+      "name": "High Service PS",
+      "kind": "pump_station",
+      "parent": "FAC_WTP",
+      "lon": "0.001",
+      "lat": "0.001"
+    },
+    {
+      "gis_id": "FAC_WRF",
+      "name": "Brindleglass Water Reclamation Facility",
+      "kind": "water_reclamation_facility",
+      "lon": "0.002",
+      "lat": "0.002"
+    },
+    {
+      "gis_id": "FAC_LS_RR",
+      "name": "River Road Lift Station",
+      "kind": "lift_station",
+      "lon": "0.003",
+      "lat": "0.003"
+    }
+  ]
+}

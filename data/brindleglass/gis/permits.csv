@@ -1,0 +1,3 @@
+permit_id,program,title,holder_role,effective_date
+P-DW-100,drinking_water,Finished water disinfectant residual conditions,role:lead-operator,2024-01-01
+P-WW-19,wastewater,Outfall discharge conditions,role:lead-operator,2023-07-01

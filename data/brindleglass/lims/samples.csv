@@ -1,0 +1,3 @@
+sample_id,collected_at,site_name,point_code,point_name,matrix
+S-2026-2210,2026-11-28T14:10:00Z,Brindleglass Water Plant Finished Water,EFFLUENT_01,Finished Water Tap,drinking_water
+S-2026-2218,2026-11-28T15:05:00Z,Brindleglass Water Reclamation Plant,WRF_OUT,Plant Outfall,wastewater

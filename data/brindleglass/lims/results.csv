@@ -1,0 +1,3 @@
+result_id,sample_id,analyte_code,analyte_name,result_value,unit,qualifier
+R-90112,S-2026-2210,TRC,Total residual chlorine,0.62,mg/L,
+R-90140,S-2026-2218,TRC,Total residual chlorine,0.024,mg/L,

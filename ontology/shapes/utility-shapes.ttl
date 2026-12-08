@@ -1,0 +1,250 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Copyright 2026 utility-knowledge-layer contributors
+#
+# SHACL Core shapes for canonical individuals and source records.
+# Validate with the ontology graph included in the data graph so
+# sh:class can see work-order status individuals.
+# The shipped validator runs pySHACL with inference disabled.
+
+@prefix uo: <https://w3id.org/utility-knowledge-layer/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+uo:SourceRecordShape a sh:NodeShape ;
+    sh:targetClass uo:SourceRecord ;
+    sh:property [
+        sh:path uo:sourceSystem ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^[a-z0-9_-]+$" ;
+        sh:message "A source record needs one short sourceSystem token." ;
+    ] ;
+    sh:property [
+        sh:path uo:localId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A source record needs the local identifier from its system." ;
+    ] ;
+    sh:property [
+        sh:path uo:pulledAt ;
+        sh:datatype xsd:dateTime ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A source record needs the pull time of the snapshot." ;
+    ] ;
+    sh:property [
+        sh:path uo:contentHash ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^sha256:[0-9a-f]{64}$" ;
+        sh:message "contentHash must look like sha256 and 64 hex digits." ;
+    ] ;
+    sh:property [
+        sh:path uo:sourceFile ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A source record needs the export path it came from." ;
+    ] .
+
+uo:AssetShape a sh:NodeShape ;
+    sh:targetClass uo:Asset ;
+    sh:property [
+        sh:path uo:canonicalId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^urn:uo:[a-z0-9-]+:asset:[a-z0-9-]+$" ;
+        sh:message "An asset needs one canonical id in the urn:uo form." ;
+    ] ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:message "An asset needs a label copied from a source record." ;
+    ] ;
+    sh:property [
+        sh:path uo:hasSourceRecord ;
+        sh:minCount 1 ;
+        sh:class uo:SourceRecord ;
+        sh:message "An asset must cite at least one source record." ;
+    ] .
+
+uo:VendorShape a sh:NodeShape ;
+    sh:targetClass uo:Vendor ;
+    sh:property [
+        sh:path uo:canonicalId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^urn:uo:[a-z0-9-]+:vendor:[a-z0-9-]+$" ;
+    ] ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path uo:hasSourceRecord ;
+        sh:minCount 1 ;
+        sh:class uo:SourceRecord ;
+    ] .
+
+uo:LocationShape a sh:NodeShape ;
+    sh:targetClass uo:Location ;
+    sh:property [
+        sh:path uo:canonicalId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:pattern "^urn:uo:[a-z0-9-]+:location:[a-z0-9-]+$" ;
+    ] ;
+    sh:property [
+        sh:path uo:hasSourceRecord ;
+        sh:minCount 1 ;
+    ] .
+
+uo:FacilityShape a sh:NodeShape ;
+    sh:targetClass uo:Facility ;
+    sh:property [
+        sh:path uo:canonicalId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:pattern "^urn:uo:[a-z0-9-]+:facility:[a-z0-9-]+$" ;
+    ] ;
+    sh:property [
+        sh:path uo:hasSourceRecord ;
+        sh:minCount 1 ;
+    ] .
+
+uo:WorkOrderShape a sh:NodeShape ;
+    sh:targetClass uo:WorkOrder ;
+    sh:property [
+        sh:path uo:canonicalId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^urn:uo:[a-z0-9-]+:workorder:[a-z0-9-]+$" ;
+    ] ;
+    sh:property [
+        sh:path uo:workOrderStatus ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class uo:WorkOrderStatus ;
+        sh:message "workOrderStatus must be one of the canonical status individuals." ;
+    ] ;
+    sh:property [
+        sh:path uo:targetsAsset ;
+        sh:minCount 1 ;
+        sh:class uo:Asset ;
+        sh:message "A canonical work order points at an asset." ;
+    ] .
+
+uo:MeasurementShape a sh:NodeShape ;
+    sh:targetClass uo:Measurement ;
+    sh:property [
+        sh:path uo:characteristic ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path uo:numericValue ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path uo:unit ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+uo:LimitShape a sh:NodeShape ;
+    sh:targetClass uo:Limit ;
+    sh:property [
+        sh:path uo:characteristic ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path uo:unit ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] ;
+    sh:or (
+        [ sh:path uo:minValue ; sh:minCount 1 ]
+        [ sh:path uo:maxValue ; sh:minCount 1 ]
+    ) .
+
+uo:CandidateMatchShape a sh:NodeShape ;
+    sh:targetClass uo:CandidateMatch ;
+    sh:property [
+        sh:path uo:proposalId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^prop-[0-9a-f]+$" ;
+    ] ;
+    sh:property [
+        sh:path uo:confidence ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 1 ;
+        sh:message "confidence must be a decimal from 0 through 1." ;
+    ] ;
+    sh:property [
+        sh:path uo:proposalStatus ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "proposed" "accepted" "rejected" ) ;
+        sh:message "proposalStatus must be proposed, accepted, or rejected." ;
+    ] ;
+    sh:property [
+        sh:path uo:matchEvidence ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:message "A candidate match needs at least one evidence string." ;
+    ] .
+
+uo:ParameterShape a sh:NodeShape ;
+    sh:targetClass uo:Parameter ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:message "A parameter needs the label copied from its source." ;
+    ] .
+
+uo:UnitShape a sh:NodeShape ;
+    sh:targetClass uo:Unit ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+    ] .
+
+uo:ExceedanceShape a sh:NodeShape ;
+    sh:targetClass uo:Exceedance ;
+    sh:property [
+        sh:path uo:violationCode ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:message "An exceedance copies the violation code from the source that asserted it." ;
+    ] ;
+    sh:property [
+        sh:path uo:hasSourceRecord ;
+        sh:minCount 1 ;
+        sh:message "An exceedance cites the source row it was copied from." ;
+    ] .
+
+uo:PersonShape a sh:NodeShape ;
+    sh:targetClass uo:Person ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:message "If a utility records a person, the record needs a label. The sample data has none." ;
+    ] .

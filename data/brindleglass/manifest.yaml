@@ -1,0 +1,58 @@
+# Synthetic export bundle for a fictional utility.
+# This file lists files and the snapshot time. It does not say which rows match.
+utility:
+  slug: brindleglass
+  name: Brindleglass Utility
+  note: Fictional. No real utility, place, agency, product, or person.
+snapshot_pulled_at: "2026-12-01T06:00:00Z"
+systems:
+  - id: cmms
+    label: Maintenance management export
+    files:
+      - path: cmms/assets.csv
+        format: csv
+      - path: cmms/work_orders.csv
+        format: csv
+      - path: cmms/vendors.csv
+        format: csv
+      - path: cmms/documents.csv
+        format: csv
+      - path: cmms/roles.csv
+        format: csv
+  - id: scada
+    label: Historian tag export
+    files:
+      - path: scada/tags.json
+        format: json
+        records_path: tags
+      - path: scada/readings.csv
+        format: csv
+  - id: lims
+    label: Laboratory export
+    files:
+      - path: lims/samples.csv
+        format: csv
+      - path: lims/results.csv
+        format: csv
+  - id: finance
+    label: Finance export
+    files:
+      - path: finance/vendors.csv
+        format: csv
+      - path: finance/accounts.csv
+        format: csv
+      - path: finance/cost_events.csv
+        format: csv
+  - id: gis
+    label: Map and permitting records export
+    files:
+      - path: gis/facilities.json
+        format: json
+        records_path: features
+      - path: gis/asset_points.json
+        format: json
+        records_path: features
+      - path: gis/permits.csv
+        format: csv
+      - path: gis/limits.csv
+        format: csv

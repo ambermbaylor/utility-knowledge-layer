@@ -1,0 +1,4 @@
+role_id,role_title,role_note
+role:maintenance-planner,Maintenance Planner,Sample role. No person is named.
+role:lead-operator,Lead Operator,Sample role. No person is named.
+role:lab-analyst,Laboratory Analyst,Sample role. No person is named.

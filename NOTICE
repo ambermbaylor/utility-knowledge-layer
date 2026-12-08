@@ -1,0 +1,18 @@
+utility-knowledge-layer
+Copyright 2026 utility-knowledge-layer contributors
+
+Code in this repository is licensed under the Apache License, Version 2.0.
+See the LICENSE file.
+
+Ontology files under ontology/ and documentation under docs/, including the
+README, are licensed under Creative Commons Attribution 4.0 International.
+See LICENSE-DOCS. Those license choices are placeholders until the maintainer
+confirms them.
+
+This project references, and does not vendor, PROV-O (W3C), and it names
+ISA-95, ISA-5.1, OGC WaterML 2.0, QUDT, and schema.org without copying their
+texts. See docs/standards-alignment.md and docs/dependencies.md.
+
+Third-party packages are installed from their own distributions. Their
+licenses remain with those packages. owlrl, required by pySHACL, is under the
+W3C Software and Document License.

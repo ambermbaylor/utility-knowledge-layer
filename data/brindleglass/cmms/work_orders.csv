@@ -1,0 +1,6 @@
+wo_id,asset_id,wo_status,summary,opened_date,closed_date,assigned_role
+WO-88341,AST-10442,OPN,Replace mechanical seal on high service pump 2,2026-11-20,,role:maintenance-planner
+WO-88390,AST-10441,In-Progress,Repack high service pump 1,2026-11-18,,role:maintenance-planner
+WO-87002,AST-5510,COMP,Change blower oil,2026-10-02,2026-10-04,role:maintenance-planner
+WO-87555,AST-2201,HOLD,Waiting on raw water pump coupling,2026-09-15,,role:lead-operator
+WO-89001,AST-99999,OPEN,Investigate unknown asset alarm,2026-11-28,,role:lead-operator

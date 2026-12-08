@@ -1,0 +1,4 @@
+event_id,supplier_no,account_no,amount,currency,event_date,description
+INV-2291,SUP-00441,5200,1840.00,USD,2026-11-21,Mechanical seal kit for high service pump
+INV-2304,SUP-01002,5400,960.00,USD,2026-11-15,Generator annual service
+INV-2310,SUP-00880,5300,410.50,USD,2026-11-12,Hypochlorite delivery

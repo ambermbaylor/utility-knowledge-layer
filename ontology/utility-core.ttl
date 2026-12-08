@@ -1,0 +1,359 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Copyright 2026 utility-knowledge-layer contributors
+#
+# Provisional vocabulary. The namespace https://w3id.org/utility-knowledge-layer/
+# is NOT registered yet. See docs/open-questions.md before any public release.
+#
+# This file does not import external ontologies. Alignment notes live in
+# ontology/alignments/external-alignments.ttl.
+
+@prefix uo: <https://w3id.org/utility-knowledge-layer/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/utility-knowledge-layer/> a owl:Ontology ;
+    owl:versionInfo "0.1.0" ;
+    rdfs:label "Utility Knowledge Layer" ;
+    dcterms:title "Utility Knowledge Layer" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment """A small shared vocabulary for water and wastewater utilities. Systems of record stay authoritative. This ontology names the concepts a crosswalk can point at. It does not contain a utility's data, and accepting a crosswalk must not edit this file.
+
+The namespace is provisional until the maintainer registers a persistent IRI.""" .
+
+# ---------------------------------------------------------------------------
+# Annotation properties
+# Domains and ranges are documented in comments and enforced with SHACL on
+# canonical individuals. They are not declared as rdfs:domain or rdfs:range,
+# so a reasoner cannot infer that a source row is itself the canonical asset.
+# ---------------------------------------------------------------------------
+
+uo:alignedWith a owl:AnnotationProperty ;
+    rdfs:label "aligned with" ;
+    rdfs:comment "An external term this concept is aligned with. The external ontology is not imported." .
+
+uo:alignmentNote a owl:AnnotationProperty ;
+    rdfs:label "alignment note" ;
+    rdfs:comment "License and scope note for an alignment. Alignment is not an endorsement and not a copy of the external standard." .
+
+# ---------------------------------------------------------------------------
+# Classes
+# ---------------------------------------------------------------------------
+
+uo:Facility a owl:Class ;
+    rdfs:label "facility" ;
+    rdfs:comment "A site a utility operates, such as a treatment plant, a pump station, or a lift station. A facility is not a piece of equipment and not a street address." .
+
+uo:Asset a owl:Class ;
+    rdfs:label "asset" ;
+    rdfs:comment "A maintained physical thing or instrument function, such as a pump, blower, meter, tank, or historian tag that a steward has accepted as standing for that thing. Source rows are not assets until a canonical individual is minted." .
+
+uo:Location a owl:Class ;
+    rdfs:label "location" ;
+    rdfs:comment "A place used to say where something was observed or where a limit applies: a sample point, an outfall, or a named area. A facility may be linked to a location; this version keeps the two classes separate." .
+
+uo:WorkOrder a owl:Class ;
+    rdfs:label "work order" ;
+    rdfs:comment "A unit of maintenance work recorded in a maintenance system. Status is one of the work-order status individuals, not the raw source code, once a steward has accepted a status crosswalk." .
+
+uo:Sample a owl:Class ;
+    rdfs:label "sample" ;
+    rdfs:comment "Material collected at a location and time for analysis. The laboratory system remains the authority for the sample." .
+
+uo:Measurement a owl:Class ;
+    rdfs:label "measurement" ;
+    rdfs:comment "A numeric observation: a laboratory result or a process reading. It carries a characteristic, a value, and a unit string. Units are not a copy of a unit ontology." .
+
+uo:Permit a owl:Class ;
+    rdfs:label "permit" ;
+    rdfs:comment "An authorization that constrains how a utility may operate. The permitting record remains the authority for the permit text." .
+
+uo:Limit a owl:Class ;
+    rdfs:label "limit" ;
+    rdfs:comment "A numeric bound on a characteristic at a location, usually issued under a permit. A limit is not itself a measurement. In the California sample the machine-readable limits are copied from ECHO, not recomputed." .
+
+uo:Parameter a owl:Class ;
+    rdfs:label "parameter" ;
+    rdfs:comment "What was measured: a named characteristic, and an agency code when a source provides one. eSMR uses a label. ECHO uses an EPA parameter code and its own label. A steward accepts the crosswalk. Near-spellings such as BOD and COD stay proposals." .
+
+uo:Unit a owl:Class ;
+    rdfs:label "unit" ;
+    rdfs:comment "The unit a result or a limit is expressed in, kept as the source wrote it. The same parameter can be reported in more than one unit. QUDT is not imported." .
+
+uo:Exceedance a owl:Class ;
+    rdfs:label "exceedance" ;
+    rdfs:comment "A source system's statement that a reported value is over a limit, with the percent and violation code that source recorded. This class copies that statement. It is not a new compliance determination and not an official record." .
+
+uo:Vendor a owl:Class ;
+    rdfs:label "vendor" ;
+    rdfs:comment "An organization that supplies goods or services. Duplicate source rows are not the same vendor until a steward accepts the crosswalk." .
+
+uo:Account a owl:Class ;
+    rdfs:label "account" ;
+    rdfs:comment "A finance account that cost events can be charged to. The finance system remains the authority for balances." .
+
+uo:CostEvent a owl:Class ;
+    rdfs:label "cost event" ;
+    rdfs:comment "A recorded amount of money, such as an invoice line or a charge, with a vendor and an account when the source says so." .
+
+uo:Document a owl:Class ;
+    rdfs:label "document" ;
+    rdfs:comment "A document the utility keeps, such as a manual, a procedure, or a scan of a permit. The document system remains the authority for the file." .
+
+uo:Person a owl:Class ;
+    rdfs:label "person" ;
+    rdfs:comment "A human being. The sample utility does not name people. Add person records only after the utility's own privacy review. Prefer Role when a job function is enough." .
+
+uo:Role a owl:Class ;
+    rdfs:label "role" ;
+    rdfs:comment "A job function, such as lead operator or maintenance planner, without requiring a named person." .
+
+uo:SourceRecord a owl:Class ;
+    rdfs:label "source record" ;
+    rdfs:comment "One row or object pulled from a system of record. It keeps the system name, the local identifier, the pull time, and a hash of the pulled fields. Answers cite source records. They do not replace them." .
+
+uo:SystemOfRecord a owl:Class ;
+    rdfs:label "system of record" ;
+    rdfs:comment "A system that remains authoritative for a class of facts: maintenance, historian, laboratory, finance, maps, or permitting. This ontology is not a system of record." .
+
+uo:CandidateMatch a owl:Class ;
+    rdfs:label "candidate match" ;
+    rdfs:comment """A proposal that two records, or a record and a vocabulary term, might be the same or related. A candidate match is not identity. Nothing in this class is owl:sameAs. A steward accepts or rejects the proposal. Acceptance writes a crosswalk file. It does not edit this ontology.
+
+Rejected and still-open proposals stay candidate matches so the decision is inspectable.""" .
+
+uo:WorkOrderStatus a owl:Class ;
+    rdfs:label "work order status" ;
+    rdfs:comment "The small set of canonical work-order states. Source codes such as OPN or COMP are mapped here only by an accepted value crosswalk." .
+
+uo:StatusOpen a uo:WorkOrderStatus ;
+    rdfs:label "open" ;
+    rdfs:comment "Work has been created and is not finished, paused, or cancelled." .
+
+uo:StatusInProgress a uo:WorkOrderStatus ;
+    rdfs:label "in progress" ;
+    rdfs:comment "Someone is carrying out the work." .
+
+uo:StatusOnHold a uo:WorkOrderStatus ;
+    rdfs:label "on hold" ;
+    rdfs:comment "Work is paused." .
+
+uo:StatusCompleted a uo:WorkOrderStatus ;
+    rdfs:label "completed" ;
+    rdfs:comment "Work is finished in the source system." .
+
+uo:StatusCancelled a uo:WorkOrderStatus ;
+    rdfs:label "cancelled" ;
+    rdfs:comment "Work will not be done." .
+
+# ---------------------------------------------------------------------------
+# Identity, provenance, and the proposal pattern
+# ---------------------------------------------------------------------------
+
+uo:canonicalId a owl:DatatypeProperty ;
+    rdfs:label "canonical identifier" ;
+    rdfs:comment "A stable URN minted when a steward accepts a cluster or a relationship that needs an endpoint. Discovery does not mint these. Pattern: urn:uo:{utility}:{class}:{slug}. Identifiers are immutable; corrections supersede them." ;
+    rdfs:range xsd:string .
+
+uo:localId a owl:DatatypeProperty ;
+    rdfs:label "local identifier" ;
+    rdfs:comment "The identifier in the system of record, copied exactly." ;
+    rdfs:range xsd:string .
+
+uo:sourceSystem a owl:DatatypeProperty ;
+    rdfs:label "source system" ;
+    rdfs:comment "Short name of the export's system, such as cmms, scada, lims, finance, or gis." ;
+    rdfs:range xsd:string .
+
+uo:pulledAt a owl:DatatypeProperty ;
+    rdfs:label "pulled at" ;
+    rdfs:comment "When this snapshot was taken from the system of record. Aligned with PROV-O generatedAtTime; PROV-O is not imported." ;
+    rdfs:range xsd:dateTime .
+
+uo:contentHash a owl:DatatypeProperty ;
+    rdfs:label "content hash" ;
+    rdfs:comment "sha256 of the canonical JSON for the pulled fields. A changed hash means the snapshot changed. It is not a security boundary." ;
+    rdfs:range xsd:string .
+
+uo:sourceFile a owl:DatatypeProperty ;
+    rdfs:label "source file" ;
+    rdfs:comment "Path of the export file inside the utility bundle." ;
+    rdfs:range xsd:string .
+
+uo:describedAs a owl:ObjectProperty ;
+    rdfs:label "described as" ;
+    rdfs:comment "Points from a source record at the ontology class the row is about. This is not rdf:type. The row does not become a canonical individual." .
+
+uo:hasSourceRecord a owl:ObjectProperty ;
+    rdfs:label "has source record" ;
+    rdfs:comment "Links a canonical individual to the source records a steward placed in its cluster." .
+
+uo:crosswalkSameAs a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "crosswalk same as" ;
+    rdfs:comment """Says that a steward accepted these two source records as the same real-world thing. This property is not owl:sameAs. It is not transitive: the canonical individual is the closure the steward accepted, and a reasoner must not pull extra records in. It is written only in the query graph, never into this file.""" .
+
+uo:proposalId a owl:DatatypeProperty ;
+    rdfs:label "proposal identifier" ;
+    rdfs:range xsd:string .
+
+uo:confidence a owl:DatatypeProperty ;
+    rdfs:label "confidence" ;
+    rdfs:comment "A deterministic score from 0 to 1. It is evidence for a steward, not a probability from a required model, and not permission to merge." ;
+    rdfs:range xsd:decimal .
+
+uo:matchEvidence a owl:DatatypeProperty ;
+    rdfs:label "match evidence" ;
+    rdfs:comment "A human-readable explanation of one signal that produced a candidate match." ;
+    rdfs:range xsd:string .
+
+uo:proposalStatus a owl:DatatypeProperty ;
+    rdfs:label "proposal status" ;
+    rdfs:comment "proposed, accepted, or rejected." ;
+    rdfs:range xsd:string .
+
+uo:proposedClass a owl:ObjectProperty ;
+    rdfs:label "proposed class" ;
+    rdfs:comment "The ontology class a candidate match would use if a steward accepts it." .
+
+uo:matchSubject a owl:ObjectProperty ;
+    rdfs:label "match subject" .
+
+uo:matchObject a owl:ObjectProperty ;
+    rdfs:label "match object" .
+
+uo:decisionReason a owl:DatatypeProperty ;
+    rdfs:label "decision reason" ;
+    rdfs:range xsd:string .
+
+uo:decidedBy a owl:DatatypeProperty ;
+    rdfs:label "decided by" ;
+    rdfs:comment "The steward role or account that accepted or rejected a proposal. Not a password and not a credential." ;
+    rdfs:range xsd:string .
+
+uo:decidedAt a owl:DatatypeProperty ;
+    rdfs:label "decided at" ;
+    rdfs:range xsd:dateTime .
+
+uo:supersededBy a owl:ObjectProperty ;
+    rdfs:label "superseded by" ;
+    rdfs:comment "Points from a retired canonical identifier to its replacement. Old identifiers stay." .
+
+# ---------------------------------------------------------------------------
+# Links used by the read-only questions
+# ---------------------------------------------------------------------------
+
+uo:workOrderStatus a owl:ObjectProperty ;
+    rdfs:label "work order status" ;
+    rdfs:comment "Canonical status individual. Raw source text stays on rawStatus." .
+
+uo:rawStatus a owl:DatatypeProperty ;
+    rdfs:label "raw status" ;
+    rdfs:range xsd:string .
+
+uo:canonicalStatus a owl:DatatypeProperty ;
+    rdfs:label "canonical status token" ;
+    rdfs:comment "The accepted status token (open, in_progress, on_hold, completed, cancelled) copied onto a source work order so questions can filter without a reasoner." ;
+    rdfs:range xsd:string .
+
+uo:locationLabel a owl:DatatypeProperty ;
+    rdfs:label "location label" ;
+    rdfs:comment "Location text copied from a source row onto a canonical asset. It is a citation of that row, not a new survey." ;
+    rdfs:range xsd:string .
+
+uo:locatedAt a owl:ObjectProperty ;
+    rdfs:label "located at" ;
+    rdfs:comment "An accepted relationship from an asset to a facility or location. Not identity." .
+
+uo:refersTo a owl:ObjectProperty ;
+    rdfs:label "refers to" ;
+    rdfs:comment "An accepted cross-system reference that is not identity, such as a document mentioning an asset." .
+
+uo:referencesAssetId a owl:DatatypeProperty ;
+    rdfs:label "references asset id" ;
+    rdfs:comment "A foreign key copied from the same export, such as a work order's asset id. Intra-system foreign keys are not crosswalk proposals." ;
+    rdfs:range xsd:string .
+
+uo:referencesVendorId a owl:DatatypeProperty ;
+    rdfs:label "references vendor id" ;
+    rdfs:range xsd:string .
+
+uo:referencesAccountId a owl:DatatypeProperty ;
+    rdfs:label "references account id" ;
+    rdfs:range xsd:string .
+
+uo:referencesSampleId a owl:DatatypeProperty ;
+    rdfs:label "references sample id" ;
+    rdfs:range xsd:string .
+
+uo:referencesPermitId a owl:DatatypeProperty ;
+    rdfs:label "references permit id" ;
+    rdfs:range xsd:string .
+
+uo:pointCode a owl:DatatypeProperty ;
+    rdfs:label "point code" ;
+    rdfs:comment "The sample-point or limit-point code exactly as the source system wrote it." ;
+    rdfs:range xsd:string .
+
+uo:characteristic a owl:DatatypeProperty ;
+    rdfs:label "characteristic" ;
+    rdfs:comment "What was measured or limited, using a steward-accepted token such as total residual chlorine when a value crosswalk exists." ;
+    rdfs:range xsd:string .
+
+uo:numericValue a owl:DatatypeProperty ;
+    rdfs:label "numeric value" ;
+    rdfs:range xsd:decimal .
+
+uo:minValue a owl:DatatypeProperty ;
+    rdfs:label "minimum value" ;
+    rdfs:range xsd:decimal .
+
+uo:maxValue a owl:DatatypeProperty ;
+    rdfs:label "maximum value" ;
+    rdfs:range xsd:decimal .
+
+uo:unit a owl:DatatypeProperty ;
+    rdfs:label "unit" ;
+    rdfs:comment "A unit label such as mg/L or MGD, copied from the source. Not a QUDT import." ;
+    rdfs:range xsd:string .
+
+uo:parameterCode a owl:DatatypeProperty ;
+    rdfs:label "parameter code" ;
+    rdfs:comment "An agency parameter code when the source has one, such as an ECHO parameter code. eSMR rows in this sample do not carry that code." ;
+    rdfs:range xsd:string .
+
+uo:resultQualifier a owl:DatatypeProperty ;
+    rdfs:label "result qualifier" ;
+    rdfs:comment "The source qualifier. In eSMR, ND has no result, and a less-than sign stores the reporting threshold as the result." ;
+    rdfs:range xsd:string .
+
+uo:statisticalBasis a owl:DatatypeProperty ;
+    rdfs:label "statistical basis" ;
+    rdfs:comment "How the number was summarized, such as a monthly average or a daily maximum, copied from the source." ;
+    rdfs:range xsd:string .
+
+uo:percentOver a owl:DatatypeProperty ;
+    rdfs:label "percent over" ;
+    rdfs:comment "The exceedance percent recorded by the source system. Not recomputed here." ;
+    rdfs:range xsd:decimal .
+
+uo:violationCode a owl:DatatypeProperty ;
+    rdfs:label "violation code" ;
+    rdfs:comment "The violation code recorded by the source system, such as E90 on an ECHO row." ;
+    rdfs:range xsd:string .
+
+uo:amount a owl:DatatypeProperty ;
+    rdfs:label "amount" ;
+    rdfs:range xsd:decimal .
+
+uo:currency a owl:DatatypeProperty ;
+    rdfs:label "currency" ;
+    rdfs:range xsd:string .
+
+uo:observedAt a owl:DatatypeProperty ;
+    rdfs:label "observed at" ;
+    rdfs:range xsd:dateTime .
+
+uo:targetsAsset a owl:ObjectProperty ;
+    rdfs:label "targets asset" ;
+    rdfs:comment "Used when a canonical work order is registered. The sample graph cites work orders as source records instead of minting a work order for every row." .

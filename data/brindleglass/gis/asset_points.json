@@ -1,0 +1,46 @@
+{
+  "features": [
+    {
+      "gis_id": "PUMP_HS_1",
+      "name": "High Serv. Pump 1",
+      "kind": "pump",
+      "facility_gis_id": "FAC_HSPS"
+    },
+    {
+      "gis_id": "PUMP_HS_2",
+      "name": "High Serv. Pump 2",
+      "kind": "pump",
+      "facility_gis_id": "FAC_HSPS"
+    },
+    {
+      "gis_id": "RW_PUMP_A",
+      "name": "R.W. Pump A",
+      "kind": "pump",
+      "facility_gis_id": "FAC_WTP"
+    },
+    {
+      "gis_id": "AB-1",
+      "name": "Air Blower #1",
+      "kind": "blower",
+      "facility_gis_id": "FAC_WRF"
+    },
+    {
+      "gis_id": "MTR_EFF_FLOW",
+      "name": "Effluent Flow Meter",
+      "kind": "meter",
+      "facility_gis_id": "FAC_WRF"
+    },
+    {
+      "gis_id": "CLAR_2",
+      "name": "Clarifier 2",
+      "kind": "clarifier",
+      "facility_gis_id": "FAC_WRF"
+    },
+    {
+      "gis_id": "GEN_BLDG_1",
+      "name": "Emergency Generator",
+      "kind": "generator",
+      "facility_gis_id": "FAC_WTP"
+    }
+  ]
+}
