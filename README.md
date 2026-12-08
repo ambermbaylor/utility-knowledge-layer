@@ -2,6 +2,12 @@
 
 ![Intelligence layer overview](docs/img/intelligence-layer-overview.png)
 
+## Statewide policy questions
+
+![Statewide policy questions](docs/img/statewide-policy-questions.png)
+
+Illustrative sandbox concept.
+
 A shared vocabulary and a read-only intelligence layer for water and wastewater utilities. The systems you already run stay in charge. This project gives them a common language and a way to ask a question that crosses them.
 
 A maintenance system, a historian, a laboratory, a finance system, and a map or permitting export do not have to be replaced, and they do not have to share one vendor's database. Each keeps its own identifiers. A data steward accepts or rejects proposed links. People and agents then ask questions and get answers that cite the source rows.
