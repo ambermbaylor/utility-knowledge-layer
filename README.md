@@ -67,15 +67,11 @@ source .venv/bin/activate
 make demo
 ```
 
-`make demo` installs the package and runs the Brindleglass walkthrough. `make test` installs and runs pytest. The demo does not use the network except for that install.
+`make demo` installs the package and runs the Brindleglass walkthrough, then the committed California profile. `make test` installs and runs pytest. The demo does not use the network except for that install.
 
-The California sample is not in this repository. Fetch it live from data.ca.gov (CKAN) and EPA ECHO:
+A ten-minute tour is [docs/quickstart.md](docs/quickstart.md).
 
-```bash
-python -m utility_knowledge_layer fetch-ca --facilities PLACE_ID:NPDES
-```
-
-Those datasets carry their publishers' terms. The command writes under `data/ca-open-data/`, which is gitignored, and it is not part of the tests.
+The California sample is committed at `data/ca-open-data/` and is a first-class jurisdiction profile ([jurisdictions/us-ca/](jurisdictions/us-ca/README.md)). It came from data.ca.gov (CKAN) and EPA ECHO. Those datasets carry their publishers' terms. The CKAN license field on the permits dataset was blank at the source. A larger slice is still `python -m utility_knowledge_layer fetch-ca`, which is not part of the tests.
 
 You should see three things:
 
@@ -114,12 +110,14 @@ python -m utility_knowledge_layer review reject \
 ## Repository layout
 
 ```text
-ontology/                 OWL vocabulary, SHACL shapes, alignment notes
+ontology/                 OWL vocabulary, modules, SHACL, alignments
 data/brindleglass/        fictional exports and a manifest
+data/ca-open-data/        committed California profile (eSMR, permits, ECHO)
+data/hearthfen/           second fictional utility (drinking water, stormwater, recycled)
+jurisdictions/us-ca/      first-class California profile notes
 src/utility_knowledge_layer/     discovery, steward, graph, questions, MCP
 crosswalks/               empty on purpose; accept writes crosswalks here or under build/
-proposals/                notes on the proposals file; demo output is gitignored
-docs/                     governance, security, registry, standards, adapting
+docs/                     quickstart, governance, standards, w3id packet
 tests/                    ontology, SHACL, discovery, questions, write refusal
 ```
 
@@ -137,19 +135,29 @@ tests/                    ontology, SHACL, discovery, questions, write refusal
 | [docs/contributing.md](docs/contributing.md) | How to contribute |
 | [docs/roadmap.md](docs/roadmap.md) | What 0.1 is not yet |
 | [docs/synthetic-data.md](docs/synthetic-data.md) | How the Brindleglass exports were written |
+| [docs/quickstart.md](docs/quickstart.md) | Start in 10 minutes |
+| [CHANGELOG.md](CHANGELOG.md) | 0.2.0 notes |
+| [VERSIONING.md](VERSIONING.md) | IRI, versionIRI, tag after merge |
+| [docs/standards-mapping.md](docs/standards-mapping.md) | Informative mappings, not endorsements |
+| [docs/w3id-registration/README.md](docs/w3id-registration/README.md) | Redirect packet; not submitted |
+| [jurisdictions/us-ca/README.md](jurisdictions/us-ca/README.md) | California profile |
+| [data/hearthfen/README.md](data/hearthfen/README.md) | Fictional drinking-water, stormwater, and recycled sample |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute |
+| [GOVERNANCE.md](GOVERNANCE.md) | Steward model |
+| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | Expected behavior |
 | [docs/ca-open-data.md](docs/ca-open-data.md) | Public California extract, licenses, what is synthetic |
 | [docs/build-a-sample-from-a-permit.md](docs/build-a-sample-from-a-permit.md) | Fill a train JSON and generate a synthetic register |
 | [docs/open-questions.md](docs/open-questions.md) | Name is decided; other choices are still open |
 
 ## Licenses
 
-Code is [Apache-2.0](LICENSE). The ontology and the docs are [CC BY 4.0](LICENSE-DOCS). Both are placeholders the maintainer will confirm. See [NOTICE](NOTICE) and [docs/open-questions.md](docs/open-questions.md).
+Code is [Apache-2.0](LICENSE). The ontology and the docs are [CC BY 4.0](LICENSE-DOCS). LICENSE NOTICE: those choices are placeholders pending counsel review. See [NOTICE](NOTICE) and [docs/open-questions.md](docs/open-questions.md).
 
 Dependencies are permissive licenses only. pySHACL pulls in owlrl, which is under the W3C Software and Document License, not a copyleft license. The full list is [docs/dependencies.md](docs/dependencies.md).
 
-The namespace `https://w3id.org/utility-knowledge-layer/` is provisional and is not registered yet.
+The namespace `https://w3id.org/utility-knowledge-layer/` is unchanged in 0.2.0. It is not registered yet. A redirect is prepared in [docs/w3id-registration/](docs/w3id-registration/README.md) and has not been submitted. Versioning is [VERSIONING.md](VERSIONING.md). The `v0.2.0` tag waits until this line of work is merged.
 
-The California sample is fetched live from data.ca.gov (CKAN) and EPA ECHO. It is not committed. `python -m utility_knowledge_layer fetch-ca` needs a local mapping file or explicit facility ids and is not part of the tests. Those datasets carry their publishers' terms. Notes on the blank license fields for the permits dataset and for ECHO are in [docs/ca-open-data.md](docs/ca-open-data.md). Those notes are not legal advice.
+The California sample is committed and is part of the tests and the demo. It was retrieved from data.ca.gov (CKAN) and EPA ECHO. Those datasets carry their publishers' terms. The permits dataset had a blank license field at the source. Notes are in [docs/ca-open-data.md](docs/ca-open-data.md). Those notes are not legal advice. `fetch-ca` remains available for a larger live slice and is not part of the tests.
 
 ## Contributing
 

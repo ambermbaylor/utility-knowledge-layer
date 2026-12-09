@@ -1,0 +1,91 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Copyright 2026 utility-knowledge-layer contributors
+#
+# Additive asset hierarchy for 0.2.0. Existing uo:Asset individuals stay valid.
+# No rdfs:domain is declared, matching utility-core.ttl.
+
+@prefix uo: <https://w3id.org/utility-knowledge-layer/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+uo:LinearAsset a owl:Class ;
+    rdfs:subClassOf uo:Asset ;
+    rdfs:label "linear asset" ;
+    rdfs:comment "An asset whose extent is a line: a pipe, a main, or a network segment. A point asset is not a linear asset." .
+
+uo:Pipe a owl:Class ;
+    rdfs:subClassOf uo:LinearAsset ;
+    rdfs:label "pipe" ;
+    rdfs:comment "A closed conduit that carries water or wastewater. Pressure mains and gravity sewers are both pipes; use a label to say which." .
+
+uo:Main a owl:Class ;
+    rdfs:subClassOf uo:Pipe ;
+    rdfs:label "main" ;
+    rdfs:comment "A principal pipe in a distribution or collection network, as the source system named it." .
+
+uo:NetworkSegment a owl:Class ;
+    rdfs:subClassOf uo:LinearAsset ;
+    rdfs:label "network segment" ;
+    rdfs:comment "One edge in a utility network, from one node to another. A segment may be the same physical pipe a steward has also typed as a pipe." .
+
+uo:Valve a owl:Class ;
+    rdfs:subClassOf uo:Asset ;
+    rdfs:label "valve" ;
+    rdfs:comment "A device that opens or closes a path in a pipe network." .
+
+uo:Hydrant a owl:Class ;
+    rdfs:subClassOf uo:Asset ;
+    rdfs:label "hydrant" ;
+    rdfs:comment "A distribution-system outlet used for fire flow. This class does not copy a vendor hydrant catalog." .
+
+uo:Manhole a owl:Class ;
+    rdfs:subClassOf uo:Asset ;
+    rdfs:label "manhole" ;
+    rdfs:comment "A structure that gives access to a sewer or storm drain." .
+
+uo:Pump a owl:Class ;
+    rdfs:subClassOf uo:Asset ;
+    rdfs:label "pump" ;
+    rdfs:comment "A machine that moves water or wastewater. The 0.1 asset examples that were pumps remain uo:Asset; this subclass is for new records that say so." .
+
+uo:Meter a owl:Class ;
+    rdfs:subClassOf uo:Asset ;
+    rdfs:label "meter" ;
+    rdfs:comment "An instrument that totals or rates a flow or a volume. A historian tag is still an asset until a steward types it as a meter or a sensor." .
+
+uo:NetworkNode a owl:Class ;
+    rdfs:subClassOf uo:Asset ;
+    rdfs:label "network node" ;
+    rdfs:comment "A point where network segments meet: a junction, a fitting, or a structure the network model treats as a node." .
+
+uo:connectedTo a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "connected to" ;
+    rdfs:comment "An undirected network connection between two nodes or assets. Not identity." .
+
+uo:upstreamOf a owl:ObjectProperty ;
+    rdfs:label "upstream of" ;
+    rdfs:comment "The subject is hydraulically upstream of the object in the source system's network direction." .
+
+uo:downstreamOf a owl:ObjectProperty ;
+    rdfs:label "downstream of" ;
+    rdfs:comment "The subject is hydraulically downstream of the object." .
+
+uo:fromNode a owl:ObjectProperty ;
+    rdfs:label "from node" ;
+    rdfs:comment "The start node of a directed segment, as the source system stored it." .
+
+uo:toNode a owl:ObjectProperty ;
+    rdfs:label "to node" ;
+    rdfs:comment "The end node of a directed segment." .
+
+uo:hasSegment a owl:ObjectProperty ;
+    rdfs:label "has segment" ;
+    rdfs:comment "Links a facility or a network to one of its segments." .
+
+uo:hasNode a owl:ObjectProperty ;
+    rdfs:label "has node" ;
+    rdfs:comment "Links a facility or a network to one of its nodes." .
+
+uo:parentFacility a owl:ObjectProperty ;
+    rdfs:label "parent facility" ;
+    rdfs:comment "A facility that contains this facility or asset. Optional. 0.1 records that omit it stay valid." .

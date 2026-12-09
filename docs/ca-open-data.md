@@ -1,8 +1,8 @@
 # California open-data sample
 
-This sits beside the fictional Brindleglass bundle. It is not committed. Fetch it live from data.ca.gov (CKAN) and EPA ECHO with `python -m utility_knowledge_layer fetch-ca`. Those datasets carry their publishers' terms. The real-to-pseudonym map stays on your machine. `data/ca-open-data/` is listed in `.gitignore`.
+This sits beside the fictional Brindleglass bundle as a first-class California profile. The extract is committed under `data/ca-open-data/`. It was retrieved from data.ca.gov (CKAN) and EPA ECHO. Those datasets carry their publishers' terms. The real-to-pseudonym map stays off the repository. `fetch-ca` can still pull a larger live slice and is not what the tests run.
 
-When you have a local copy, it uses public eSMR rows, a public permit register, and a public ECHO chart. The worked example labels three plants California Plant A, Plant B, and Plant C. The real names are not in the repository.
+The committed files are public eSMR rows, a public permit register, and a public ECHO chart. The worked example labels three plants California Plant A, Plant B, and Plant C.
 
 The underlying rows are real public monitoring and permit data. Identifiers that name the utility, the place, the order, or the public-record row were replaced with stable pseudonyms so joins still work. Design flows, sample dates, and result values were left in place. A determined reader can re-identify the plants from those values. This is not an anonymization that survives a comparison with the public tables.
 
@@ -19,7 +19,7 @@ Not legal advice. Those datasets carry their publishers' terms.
 
 ## What discovery is scored on
 
-`src/utility_knowledge_layer/ca_sample.py` reads a local `data/ca-open-data/` directory and the generated CMMS. It does not read `real_quirks_key.json` or the generator answer key while proposing. The public repository does not include that directory.
+`src/utility_knowledge_layer/ca_sample.py` reads the committed `data/ca-open-data/` directory and the generated CMMS. It does not read `real_quirks_key.json` or the generator answer key while proposing.
 
 Real findings it has to recover:
 
@@ -37,4 +37,4 @@ Parameter traps that must be proposed and must not auto-accept: biochemical oxyg
 
 ## Offline boundary
 
-`make demo` and pytest stay offline on the Brindleglass sample. California scoring is skipped unless `data/ca-open-data/` is present locally. `python -m utility_knowledge_layer fetch-ca` is the live path. It needs `--facilities PLACE:NPDES` or `--mapping` pointing at a local map that is not stored in this repository. Nothing in the default tests calls the network.
+`make demo` and pytest stay offline. They score the committed California extract plus the seeded generator. `python -m utility_knowledge_layer fetch-ca` is an optional live path for a larger slice. It needs `--facilities PLACE:NPDES` or `--mapping` pointing at a local map that is not stored in this repository. Nothing in the tests calls the network.

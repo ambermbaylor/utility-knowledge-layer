@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "utility-knowledge-layer"
-version = "0.1.0"
+version = "0.2.0"
 description = "A shared vocabulary and read-only crosswalk layer for water and wastewater systems of record."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -35,4 +35,7 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q"
+addopts = ["-q", "-m", "not slow"]
+markers = [
+    "slow: large synthetic network; run with pytest -m slow",
+]

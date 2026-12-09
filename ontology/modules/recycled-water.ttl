@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Copyright 2026 utility-knowledge-layer contributors
+#
+# Optional recycled-water module. Quality class is a source token, not a copy
+# of a state regulation.
+
+@prefix uo: <https://w3id.org/utility-knowledge-layer/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+uo:RecycledWaterSystem a owl:Class ;
+    rdfs:label "recycled water system" ;
+    rdfs:comment "The pipes, storage, and use sites that distribute recycled water from a producer. Distinct from the treatment plant that produces it." .
+
+uo:RecycledWaterUseSite a owl:Class ;
+    rdfs:subClassOf uo:Location ;
+    rdfs:label "recycled water use site" ;
+    rdfs:comment "A place the source says receives recycled water, such as a fictional irrigation account. Not a real customer." .
+
+uo:recycledWaterClass a owl:DatatypeProperty ;
+    rdfs:label "recycled water class" ;
+    rdfs:comment "The quality class token the source uses. This property does not define a regulatory class." ;
+    rdfs:range xsd:string .
+
+uo:producedAt a owl:ObjectProperty ;
+    rdfs:label "produced at" ;
+    rdfs:comment "The facility that produces the recycled water for a system or a use site." .

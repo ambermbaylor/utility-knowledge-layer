@@ -1,0 +1,29 @@
+{
+  "note": "Expected real-data findings for scoring. Discovery does not read this file. Unit-variant parameters are scored from the extract itself, not listed here.",
+  "location_code_collision": [
+    "EFF-001"
+  ],
+  "code_split": [
+    "pa:EFF-001"
+  ],
+  "esmr_only_location": [
+    "pc:RGW-008",
+    "pc:RGW-009"
+  ],
+  "outfall_rename": [
+    "PA-NPDES:001=EFFA",
+    "PA-NPDES:INF=INF1",
+    "PC-NPDES:001=EFF1",
+    "PC-NPDES:002=EFF2",
+    "PC-NPDES:INF=INF1"
+  ],
+  "facility_name_variant": [
+    "PA-PLACE",
+    "PB-PLACE",
+    "PC-PLACE"
+  ],
+  "qualifier": [
+    "<",
+    "ND"
+  ]
+}

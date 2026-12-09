@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Copyright 2026 utility-knowledge-layer contributors
+
+@prefix uo: <https://w3id.org/utility-knowledge-layer/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+uo:ObservationShape a sh:NodeShape ;
+    sh:targetClass uo:Observation ;
+    sh:property [
+        sh:path uo:madeBySensor ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class uo:Sensor ;
+    ] ;
+    sh:property [
+        sh:path uo:observedProperty ;
+        sh:minCount 1 ;
+        sh:class uo:ObservableProperty ;
+    ] ;
+    sh:property [
+        sh:path uo:resultTime ;
+        sh:datatype xsd:dateTime ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path uo:hasSimpleResult ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path uo:unit ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .

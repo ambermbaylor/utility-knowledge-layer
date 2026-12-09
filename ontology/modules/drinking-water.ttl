@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Copyright 2026 utility-knowledge-layer contributors
+#
+# Optional drinking-water module. Concepts follow the public shape of the
+# Safe Drinking Water Act program (a public water system, a facility id, a
+# maximum contaminant level). No agency schema is copied. No real system ids.
+
+@prefix uo: <https://w3id.org/utility-knowledge-layer/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+uo:PublicWaterSystem a owl:Class ;
+    rdfs:label "public water system" ;
+    rdfs:comment "A drinking-water system as an operator groups sources, treatment, and distribution. The identifier is whatever the source system stores. This class does not assign a federal system number." .
+
+uo:WaterSystemFacility a owl:Class ;
+    rdfs:subClassOf uo:Facility ;
+    rdfs:label "water system facility" ;
+    rdfs:comment "A facility inside a public water system, such as a treatment plant, a well, or a storage tank, when the source calls it a facility." .
+
+uo:MaximumContaminantLevel a owl:Class ;
+    rdfs:subClassOf uo:Limit ;
+    rdfs:label "maximum contaminant level" ;
+    rdfs:comment "A numeric drinking-water limit copied from the source that published it. This ontology does not publish a contaminant table." .
+
+uo:TreatmentTechnique a owl:Class ;
+    rdfs:label "treatment technique" ;
+    rdfs:comment "A treatment requirement the source records in place of, or in addition to, a numeric limit." .
+
+uo:systemIdentifier a owl:DatatypeProperty ;
+    rdfs:label "system identifier" ;
+    rdfs:comment "The drinking-water system id as the source wrote it. Samples in this repository use fictional ids only." ;
+    rdfs:range xsd:string .
+
+uo:facilityIdentifier a owl:DatatypeProperty ;
+    rdfs:label "facility identifier" ;
+    rdfs:comment "The facility id inside a drinking-water system, as the source wrote it." ;
+    rdfs:range xsd:string .
+
+uo:regulatoryProgram a owl:DatatypeProperty ;
+    rdfs:label "regulatory program" ;
+    rdfs:comment "A short token for the program a permit or limit belongs to, such as drinking-water or wastewater. Jurisdiction profiles may document local tokens. The core does not fix a state list." ;
+    rdfs:range xsd:string .

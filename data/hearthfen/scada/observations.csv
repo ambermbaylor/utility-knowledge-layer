@@ -1,0 +1,2 @@
+sensor_id,property,result_time,value,unit,unit_iri
+HF-CL2-01,free chlorine,2026-12-01T06:00:00Z,0.70,mg/L,http://qudt.org/vocab/unit/MilliGM-PER-L

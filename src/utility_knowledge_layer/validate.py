@@ -20,7 +20,8 @@ def load_ontology_graph() -> Graph:
 
 def load_shapes_graph() -> Graph:
     graph = Graph()
-    graph.parse(shapes_path(), format="turtle")
+    for path in sorted(shapes_path().parent.glob("*.ttl")):
+        graph.parse(path, format="turtle")
     return graph
 
 

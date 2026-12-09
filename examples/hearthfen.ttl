@@ -1,0 +1,152 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Fully fictional Hearthfen Utility. No real system, permit, or place.
+
+@prefix uo: <https://w3id.org/utility-knowledge-layer/> .
+@prefix ex: <urn:uo:hearthfen:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:src-pws a uo:SourceRecord ;
+    uo:sourceSystem "inventory" ;
+    uo:localId "HF-PWS-01" ;
+    uo:sourceFile "drinking_water/systems.csv" ;
+    uo:contentHash "sha256:abababababababababababababababababababababababababababababababab" ;
+    uo:pulledAt "2026-12-01T00:00:00Z"^^xsd:dateTime .
+
+ex:src-plant a uo:SourceRecord ;
+    uo:sourceSystem "inventory" ;
+    uo:localId "HF-FAC-01" ;
+    uo:sourceFile "drinking_water/facilities.csv" ;
+    uo:contentHash "sha256:abababababababababababababababababababababababababababababababab" ;
+    uo:pulledAt "2026-12-01T00:00:00Z"^^xsd:dateTime .
+
+ex:src-pipe a uo:SourceRecord ;
+    uo:sourceSystem "gis" ;
+    uo:localId "HF-PIPE-001" ;
+    uo:sourceFile "network/pipes.csv" ;
+    uo:contentHash "sha256:abababababababababababababababababababababababababababababababab" ;
+    uo:pulledAt "2026-12-01T00:00:00Z"^^xsd:dateTime .
+
+ex:src-n1 a uo:SourceRecord ;
+    uo:sourceSystem "gis" ;
+    uo:localId "HF-NODE-001" ;
+    uo:sourceFile "network/nodes.csv" ;
+    uo:contentHash "sha256:abababababababababababababababababababababababababababababababab" ;
+    uo:pulledAt "2026-12-01T00:00:00Z"^^xsd:dateTime .
+
+ex:src-n2 a uo:SourceRecord ;
+    uo:sourceSystem "gis" ;
+    uo:localId "HF-NODE-002" ;
+    uo:sourceFile "network/nodes.csv" ;
+    uo:contentHash "sha256:abababababababababababababababababababababababababababababababab" ;
+    uo:pulledAt "2026-12-01T00:00:00Z"^^xsd:dateTime .
+
+ex:src-outfall a uo:SourceRecord ;
+    uo:sourceSystem "storm" ;
+    uo:localId "HF-OUT-01" ;
+    uo:sourceFile "stormwater/outfalls.csv" ;
+    uo:contentHash "sha256:abababababababababababababababababababababababababababababababab" ;
+    uo:pulledAt "2026-12-01T00:00:00Z"^^xsd:dateTime .
+
+ex:src-bmp a uo:SourceRecord ;
+    uo:sourceSystem "storm" ;
+    uo:localId "HF-BMP-01" ;
+    uo:sourceFile "stormwater/bmps.csv" ;
+    uo:contentHash "sha256:abababababababababababababababababababababababababababababababab" ;
+    uo:pulledAt "2026-12-01T00:00:00Z"^^xsd:dateTime .
+
+ex:src-use a uo:SourceRecord ;
+    uo:sourceSystem "recycled" ;
+    uo:localId "HF-USE-01" ;
+    uo:sourceFile "recycled/use_sites.csv" ;
+    uo:contentHash "sha256:abababababababababababababababababababababababababababababababab" ;
+    uo:pulledAt "2026-12-01T00:00:00Z"^^xsd:dateTime .
+
+ex:src-sensor a uo:SourceRecord ;
+    uo:sourceSystem "scada" ;
+    uo:localId "HF-CL2-01" ;
+    uo:sourceFile "scada/observations.csv" ;
+    uo:contentHash "sha256:abababababababababababababababababababababababababababababababab" ;
+    uo:pulledAt "2026-12-01T00:00:00Z"^^xsd:dateTime .
+
+ex:pws a uo:PublicWaterSystem ;
+    rdfs:label "Hearthfen public water system" ;
+    uo:systemIdentifier "HF-PWS-01" ;
+    uo:regulatoryProgram "drinking-water" ;
+    uo:hasSourceRecord ex:src-pws .
+
+ex:plant a uo:WaterSystemFacility, uo:Facility ;
+    rdfs:label "Hearthfen north basin plant" ;
+    uo:canonicalId "urn:uo:hearthfen:facility:north-basin-plant" ;
+    uo:facilityIdentifier "HF-FAC-01" ;
+    uo:hasSourceRecord ex:src-plant .
+
+ex:mcl a uo:MaximumContaminantLevel, uo:Limit ;
+    rdfs:label "Hearthfen fictional free chlorine ceiling" ;
+    uo:characteristic "free chlorine" ;
+    uo:unit "mg/L" ;
+    uo:maxValue "4.0"^^xsd:decimal ;
+    uo:regulatoryProgram "drinking-water" .
+
+ex:node1 a uo:NetworkNode, uo:Asset ;
+    rdfs:label "Hearthfen node 001" ;
+    uo:canonicalId "urn:uo:hearthfen:asset:node-001" ;
+    uo:hasSourceRecord ex:src-n1 .
+
+ex:node2 a uo:NetworkNode, uo:Asset ;
+    rdfs:label "Hearthfen node 002" ;
+    uo:canonicalId "urn:uo:hearthfen:asset:node-002" ;
+    uo:hasSourceRecord ex:src-n2 ;
+    uo:connectedTo ex:node1 ;
+    uo:downstreamOf ex:node1 .
+
+ex:segment a uo:NetworkSegment, uo:Pipe, uo:Main, uo:Asset ;
+    rdfs:label "Hearthfen main 001" ;
+    uo:canonicalId "urn:uo:hearthfen:asset:main-001" ;
+    uo:fromNode ex:node1 ;
+    uo:toNode ex:node2 ;
+    uo:hasSourceRecord ex:src-pipe ;
+    uo:parentFacility ex:plant .
+
+ex:program a uo:Ms4Program ;
+    rdfs:label "Hearthfen stormwater program" ;
+    uo:regulatoryProgram "stormwater" .
+
+ex:outfall a uo:StormwaterOutfall, uo:Location ;
+    rdfs:label "Hearthfen outfall 01" ;
+    uo:canonicalId "urn:uo:hearthfen:location:outfall-01" ;
+    uo:hasSourceRecord ex:src-outfall .
+
+ex:bmp a uo:BestManagementPractice, uo:Asset ;
+    rdfs:label "Hearthfen grass basin 01" ;
+    uo:canonicalId "urn:uo:hearthfen:asset:basin-01" ;
+    uo:hasSourceRecord ex:src-bmp .
+
+ex:recycled a uo:RecycledWaterSystem ;
+    rdfs:label "Hearthfen recycled water loop" ;
+    uo:recycledWaterClass "fictional-class-a" ;
+    uo:producedAt ex:plant .
+
+ex:use-site a uo:RecycledWaterUseSite, uo:Location ;
+    rdfs:label "Hearthfen demonstration field" ;
+    uo:canonicalId "urn:uo:hearthfen:location:use-site-01" ;
+    uo:recycledWaterClass "fictional-class-a" ;
+    uo:hasSourceRecord ex:src-use .
+
+ex:free-chlorine a uo:ObservableProperty ;
+    rdfs:label "free chlorine" .
+
+ex:sensor a uo:Sensor, uo:Asset ;
+    rdfs:label "Hearthfen clearwell chlorine sensor" ;
+    uo:canonicalId "urn:uo:hearthfen:asset:cl2-sensor" ;
+    uo:hasSourceRecord ex:src-sensor ;
+    uo:parentFacility ex:plant .
+
+ex:obs a uo:Observation ;
+    uo:madeBySensor ex:sensor ;
+    uo:observedProperty ex:free-chlorine ;
+    uo:resultTime "2026-12-01T06:00:00Z"^^xsd:dateTime ;
+    uo:phenomenonTime "2026-12-01T06:00:00Z"^^xsd:dateTime ;
+    uo:hasSimpleResult "0.70"^^xsd:decimal ;
+    uo:unit "mg/L" ;
+    uo:unitIRI "http://qudt.org/vocab/unit/MilliGM-PER-L"^^xsd:anyURI .

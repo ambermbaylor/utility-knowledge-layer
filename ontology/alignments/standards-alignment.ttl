@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Copyright 2026 utility-knowledge-layer contributors
+#
+# Conservative mappings. rdfs:subClassOf is used only where this vocabulary's
+# class is a utility-specific kind of the external class. skos:closeMatch is
+# used otherwise. Equivalence axioms are not used. Nothing is imported.
+# Mapping is not an endorsement of a vendor or a standards body.
+# See docs/standards-mapping.md.
+
+@prefix uo: <https://w3id.org/utility-knowledge-layer/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+
+uo:Sensor rdfs:subClassOf sosa:Sensor ;
+    skos:closeMatch sosa:Sensor ;
+    uo:alignmentNote "A utility sensor is a SOSA sensor. SOSA is referenced, not imported. W3C Software and Document License." .
+
+uo:Observation rdfs:subClassOf sosa:Observation ;
+    skos:closeMatch sosa:Observation ;
+    uo:alignmentNote "One historian result is a SOSA observation. uo:Measurement remains the 0.1 numeric class and is not declared equivalent." .
+
+uo:ObservableProperty skos:closeMatch sosa:ObservableProperty ;
+    uo:alignmentNote "Close to a SOSA observable property. Not equivalent: local labels are stewarded here." .
+
+uo:madeBySensor skos:closeMatch sosa:madeBySensor .
+uo:observedProperty skos:closeMatch sosa:observedProperty .
+uo:resultTime skos:closeMatch sosa:resultTime .
+uo:hasSimpleResult skos:closeMatch sosa:hasSimpleResult .
+uo:phenomenonTime skos:closeMatch sosa:phenomenonTime .
+
+uo:SourceRecord skos:closeMatch <http://www.w3.org/ns/prov#Entity> ;
+    skos:closeMatch <http://www.w3.org/ns/dcat#Distribution> ;
+    uo:alignmentNote "Also uo:alignedWith prov:Entity in external-alignments.ttl. A pulled file is close to a DCAT distribution. DCAT is not imported." .
+
+uo:Document skos:closeMatch <http://www.w3.org/ns/dcat#Resource> ;
+    uo:alignmentNote "A utility document is close to a DCAT resource. Not a catalog record by itself." .
+
+uo:unitIRI uo:alignmentNote "When present, the IRI may be a QUDT unit (CC BY 4.0), for example http://qudt.org/vocab/unit/MilliGM-PER-L for mg/L. QUDT is not imported. The source string on uo:unit stays." .

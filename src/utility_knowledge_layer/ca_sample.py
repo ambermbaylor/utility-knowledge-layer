@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 """California open-data sample: load, discover, score, and cite.
 
-The eSMR rows, permit register, and ECHO chart are public records a user fetches
-live. They are not committed. CMMS, finance, and work orders are synthetic and
-generated with seed 20261205. This module does not call the network.
+The eSMR rows, permit register, and ECHO chart are the committed California
+profile under data/ca-open-data/. CMMS, finance, and work orders are synthetic
+and generated with seed 20261205. This module does not call the network.
 """
 
 from __future__ import annotations
@@ -49,7 +49,7 @@ def sample_dir() -> Path:
 
 
 def sample_available() -> bool:
-    """True when a local fetch is on disk. The public tree does not include one."""
+    """True when the California profile extract is on disk."""
     root = sample_dir()
     return (root / "esmr").is_dir() and (root / "permits" / "trains").is_dir()
 

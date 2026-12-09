@@ -1,0 +1,91 @@
+# Equipment-code profile for the fictional Brindleglass demo.
+# Copy this file for another utility and point
+# UTILITY_KNOWLEDGE_LAYER_MATCHER_PROFILE at the copy.
+# Abbreviations here are demo vocabulary, not a required national list.
+
+token_map:
+  wtr: water
+  serv: service
+  svc: service
+  no: number
+  blwr: blower
+  mtr: meter
+  gen: generator
+  clar: clarifier
+  hs: high service
+  hsp: high service pump
+  rw: raw water
+  rwp: raw water pump
+  eff: effluent
+  hdr: header
+  ps: pump station
+  wrf: water reclamation facility
+  wtp: water plant
+
+code_patterns:
+  - pattern: "^P-HS-(\\d+)$"
+    type: pump
+    context: high_service
+  - pattern: "^P-HS-HDR$"
+    type: pump
+    context: high_service
+    header: "yes"
+  - pattern: "^HSP(\\d+)_"
+    type: pump
+    context: high_service
+  - pattern: "^HSP_HDR"
+    type: pump
+    context: high_service
+    header: "yes"
+  - pattern: "^PUMP_HS_(\\d+)$"
+    type: pump
+    context: high_service
+  - pattern: "^RWPA$"
+    type: pump
+    context: raw_water
+    index: a
+  - pattern: "^RWP_A"
+    type: pump
+    context: raw_water
+    index: a
+  - pattern: "^RW_PUMP_([A-D])$"
+    type: pump
+    context: raw_water
+  - pattern: "^BLWR-?(\\d+)$"
+    type: blower
+    context: aeration
+  - pattern: "^BLWR(\\d+)_"
+    type: blower
+    context: aeration
+  - pattern: "^AB-(\\d+)$"
+    type: blower
+    context: aeration
+  - pattern: "^GEN_BLDG_(\\d+)$"
+    type: generator
+    context: emergency
+  - pattern: "^GEN-?(\\d+)$"
+    type: generator
+    context: emergency
+  - pattern: "^GEN(\\d+)_"
+    type: generator
+    context: emergency
+  - pattern: "^EFF-MTR$"
+    type: meter
+    context: effluent
+  - pattern: "^EFF_FLOW"
+    type: meter
+    context: effluent
+  - pattern: "^MTR_EFF"
+    type: meter
+    context: effluent
+  - pattern: "^CLAR_(\\d+)$"
+    type: clarifier
+    context: secondary
+
+point_codes:
+  finished_prefixes:
+    - SP-FW
+  effluent_prefixes:
+    - SP-EFF
+  effluent_exact:
+    - WRF_OUT

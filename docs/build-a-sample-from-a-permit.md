@@ -20,4 +20,4 @@ The same seed and the same train produce the same files. Output CSVs are labeled
 6. Point discovery at those CSVs the way `ca_sample.generate_synthetic` does, and keep any real monitoring extract in a separate directory. Questions that use both must say which rows are real and which are synthetic.
 7. If the order's license or a third-party figure is unclear, leave it out and ask counsel before a public copy. That is a flag, not a legal conclusion.
 
-Brindleglass, under `data/brindleglass/`, is the fully fictional bundle with no permit behind it. A California sample you fetch live can use the same train shape. See `docs/synthetic-data.md` for how Brindleglass was typed by hand.
+The committed California trains in `data/ca-open-data/permits/trains/` are filled examples for Plants A, B, and C. Brindleglass, under `data/brindleglass/`, is the fully fictional bundle with no permit behind it. See `docs/synthetic-data.md` for how Brindleglass was typed by hand.

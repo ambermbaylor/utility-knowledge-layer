@@ -1,0 +1,39 @@
+source,source_field,example,target_class,target_property,notes_and_quirks
+eSMR,facility_name,Plant B WWTP,Facility,label,"Names differ by table for the same place id. Match on the place id, not the label. Other utilities in the wider public profile show the same pattern."
+eSMR,facility_place_id,PB-PLACE,Facility,identifier (CIWQS Place ID),Equals Permits.facility_id. Stable key joining eSMR to permits. Not the WDID.
+eSMR,region,Region PB,Facility,regulatedBy (Regional Board),Some regions are split into sub-regions. The label in this copy is a pseudonym.
+eSMR,location,EFF-001,Location,localCode,Only unique inside one facility. 'EFF-001' appears at 5 of 7 sample facilities with 5 different meanings. Never use as global key.
+eSMR,location_place_id,PB-LOC-0001,Location,identifier (CIWQS Place ID),Globally unique inside the source system; the code EFF-001 is not. The id in this copy is a pseudonym.
+eSMR,location_place_type,Effluent Monitoring,Location,locationType,8 values in sample: Effluent / Influent / Recycled Water / Receiving Water / Internal / Groundwater / Biosolids / Stormwater.
+eSMR,location_desc,At any point in the treatment works ...,Location,description,Free text; permit boilerplate; useful for LLM matching of INF/EFF/internal points.
+eSMR,latitude/longitude,schematic,Location,geometry,21% of sample rows have no coordinates.
+eSMR,receiving_water_body,Plant,Location,receivingWater,Mostly 'NA' except for receiving-water points.
+eSMR,parameter,"Ammonia, Total (as N)",Sample/Measurement,observedProperty -> Parameter concept,"Controlled list (PARLABEL) so within-eSMR names are consistent; mismatch appears vs ECHO ('Nitrogen, ammonia total [as N]') and vs a utility LIMS."
+eSMR,result,15.9,Sample/Measurement,value,Empty when qualifier=ND. Present with '<' and 'DNQ'.
+eSMR,units,mg/L,Sample/Measurement,unit,Same parameter appears in several units (Flow: MGD/MGM/cfs; TSS: mg/L and lb/day) and a few wrong ones (Temperature with mg/L).
+eSMR,qualifier,= / ND / < / DNQ / >,Sample/Measurement,resultQualifier,ND=not detected (no result); '<' has result = reporting threshold; DNQ=detected not quantified (result is estimated).
+eSMR,mdl / ml / rl,0.1 / NaN / 0.1,Sample/Measurement,detectionLimit / minimumLevel / reportingLimit,"Blank on many ND rows (ND rows: 82% have MDL, 64% RL)."
+eSMR,sampling_date + sampling_time,2024-01-29 15:00:00,Sample/Measurement,sampledAt,21% of rows have time 00:00:00 (= unknown time).
+eSMR,analysis_date,2024-02-27,Sample/Measurement,analyzedAt,
+eSMR,analytical_method_code / analytical_method,E160.5 / Settleable Matter,Sample/Measurement,method,56% of rows have code NA.
+eSMR,calculated_method,Daily Maximum / Average Monthly (AMEL),Sample/Measurement,statisticalBasis,'NA' on 44% of rows. Carries the stat basis needed to compare with a limit.
+eSMR,qa_codes / review_priority_indicator,J / U,Sample/Measurement,qualityFlag,Almost always 'NA'.
+eSMR,smr_document_id,RID-example,SourceRecord,identifier,One report (SMR) per facility-month. The id in the committed extract is a pseudonym.
+eSMR,report_name,Monthly SMR ( MONNPDES ) report for January 2025,SourceRecord,label,3 report types in sample (MONNPDES / MONRPT / STORMWATER).
+eSMR,(no WDID column),,Permit,wdid,"eSMR has NO WDID, NPDES number, order number, limit or exceedance. Must join via facility_place_id to Permits&Orders."
+Permits,facility_id,PB-PLACE,Facility,identifier,Same key as eSMR.facility_place_id.
+Permits,wdid,PB-WDID,Permit,identifier (WDID),Regulatory-measure id; 1 WDID may attach to several facility records and some are blank/NaN. Not unique per facility.
+Permits,npdes_number_ca_number,PB-NPDES,Permit,npdesId,Key to EPA ECHO. 'NA' for non-NPDES orders.
+Permits,order_number,PB-ORD-01,Permit,order,Active vs historical rows per facility. Pick status=Active and reg_measure_type='NPDES Permits'.
+Permits,status / effective_date / expiration_review_date,Active / 2023-... ,Permit,status / effectiveFrom / reviewDue,
+Permits,major_minor / design_flow,Major / 5.4,Facility,majorMinor / designFlowMGD,
+ECHO,npdes_id,PB-NPDES,Permit,npdesId,Join to Permits.npdes_number_ca_number.
+ECHO,perm_feature_nmbr + monitoring_location_code,001 / 1 (Effluent Gross),Location,outfall + ECHO location,"ECHO monitoring location is 1 char (1=effluent gross, G=raw sewage) vs eSMR 'EFF-001'. Crosswalk needed (outfall 001 <-> EFF-001...)."
+ECHO,parameter_code / parameter_desc,"00620 / Nitrogen, nitrate total [as N]",Sample/Measurement,observedProperty (EPA code),Gives a code for each parameter; eSMR has none.
+ECHO,limit_value_nmbr + limit_unit_desc + statistical_base_short_desc,10 / mg/L / MO AVG,Limit,value / unit / statisticalBasis,Real numeric limit; only machine-readable source of limits for CA.
+ECHO,limit_begin_date / limit_end_date / limit_type_code,ENF,Limit,effectiveFrom / effectiveTo / enforceable,'ENF'=enforceable; 'ALR'=benchmark.
+ECHO,dmr_value_nmbr / dmr_unit_desc / monitoring_period_end_date,15 / mg/L / 01/31/2024,Sample/Measurement (summary),value / unit / periodEnd,Monthly summary statistic reported on the DMR (not the individual samples).
+ECHO,exceedence_pct / violation_code,50 / E90,Exceedance (Limit check),percentOver / violationCode,E90=effluent violation; D80/D90=non-receipt. Source-system value (not recomputed).
+ECHO,nodi_code,,Sample/Measurement,noDataIndicator,Reason a value is missing.
+ECHO,activity_id / dmr_value_id / npdes_violation_id,,SourceRecord,identifier,Provenance.
+CIWQS violations 2001-2016,Parameter/Limit/Result/Units/Monitoring Location,,Exceedance (historic),,Only 45k of 323k rows carry limit/result; stops 2015. Only open CA source of limit+result pairs; superseded by ECHO for recent years.

@@ -1,0 +1,547 @@
+{
+ "key": "pa",
+ "site": "California Plant A",
+ "short": "PA",
+ "order": "PA-ORD-01",
+ "npdes": "PA-NPDES",
+ "wdid": "PA-WDID",
+ "ciwqs_place_id": "PA-PLACE",
+ "esmr_facility_place_id": "PA-PLACE",
+ "regional_board": "Region PA",
+ "order_url": "permit-url-withheld",
+ "adopted": "2024-06-20",
+ "effective": "2024-09-01",
+ "expires": "2029-08-31",
+ "flows": {
+  "design_adwf_mgd": 5.4,
+  "peak_wet_weather_mgd": 11.1
+ },
+ "flows_cite": {
+  "pdf_page": 96,
+  "page_label": "F-5",
+  "snippet": "design flow capacity of the Facility is 5.4 MGD"
+ },
+ "service": "Municipal collection system. Identifying service details withheld.",
+ "service_cite": {
+  "pdf_page": 96,
+  "page_label": "F-5",
+  "snippet": "47,328 municipal"
+ },
+ "receiving": "Receiving water PA",
+ "receiving_cite": {
+  "pdf_page": 97,
+  "page_label": "F-6",
+  "snippet": "Sampling location EFF-001A is located"
+ },
+ "era": {
+  "plant": [
+   1995,
+   2008
+  ],
+  "upgrade": [
+   2020,
+   2023
+  ]
+ },
+ "units": [
+  {
+   "id": "PA-U01",
+   "area": "PRE",
+   "name": "Mechanical screens with washer compactor",
+   "kind": "screen",
+   "count": 2,
+   "count_basis": "assumed",
+   "size": null,
+   "note": "count not stated (assumed 2)",
+   "status": "Active",
+   "monitoring_points": [
+    "INF-001"
+   ],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 96,
+    "page_label": "F-5",
+    "snippet": "mechanical screening with washer compactor"
+   }
+  },
+  {
+   "id": "PA-U02",
+   "area": "PRE",
+   "name": "Aerated grit removal",
+   "kind": "grit",
+   "count": 2,
+   "count_basis": "assumed",
+   "size": null,
+   "note": "count not stated (assumed 2)",
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 96,
+    "page_label": "F-5",
+    "snippet": "aerated grit removal"
+   }
+  },
+  {
+   "id": "PA-U03",
+   "area": "PRI",
+   "name": "Primary settling (circular clarifiers)",
+   "kind": "pri_clarifier",
+   "count": 2,
+   "count_basis": "diagram",
+   "size": null,
+   "note": "2 circular primary units read from Attachment C sheet 1 (low-res; verify)",
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 36,
+    "page_label": "C-1/C-2 (diagram)",
+    "source": "diagram image"
+   }
+  },
+  {
+   "id": "PA-U04",
+   "area": "BIO",
+   "name": "Modified Ludzack-Ettinger (MLE) bioreactors",
+   "kind": "mle_bioreactor",
+   "count": 4,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": [
+    2020,
+    2023
+   ],
+   "cite": {
+    "pdf_page": 96,
+    "page_label": "F-5",
+    "snippet": "four MLE bioreactors"
+   }
+  },
+  {
+   "id": "PA-U05",
+   "area": "BIO",
+   "name": "Hollow-fiber membrane system (membrane tanks)",
+   "kind": "membrane",
+   "count": 6,
+   "count_basis": "diagram",
+   "size": null,
+   "note": "6 membrane tanks read from Attachment C sheet 2 (low-res; verify); turbidity sampled downstream of membranes",
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": [
+    2020,
+    2023
+   ],
+   "cite": {
+    "pdf_page": 96,
+    "page_label": "F-5",
+    "snippet": "hollowfiber membranes"
+   }
+  },
+  {
+   "id": "PA-U06",
+   "area": "DIS",
+   "name": "UV disinfection",
+   "kind": "uv",
+   "count": 2,
+   "count_basis": "diagram",
+   "size": null,
+   "note": "2 UV channels read from diagram (verify); chlorine disinfection terminated",
+   "status": "Active",
+   "monitoring_points": [
+    "EFF-001A"
+   ],
+   "install_era": [
+    2020,
+    2023
+   ],
+   "cite": {
+    "pdf_page": 96,
+    "page_label": "F-5",
+    "snippet": "UV disinfection"
+   }
+  },
+  {
+   "id": "PA-U07",
+   "area": "OUT",
+   "name": "Effluent pipeline to California Plant A",
+   "kind": "outfall",
+   "count": 1,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [
+    "EFF-001A",
+    "EFF-001B"
+   ],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 97,
+    "page_label": "F-6",
+    "snippet": "Sampling location EFF-001B is located"
+   }
+  },
+  {
+   "id": "PA-U08",
+   "area": "REC",
+   "name": "Recycled water storage tank and distribution",
+   "kind": "storage_tank",
+   "count": 1,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [
+    "EFF-002"
+   ],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 97,
+    "page_label": "F-6",
+    "snippet": "reclaimed water storage tank that is located just south"
+   }
+  },
+  {
+   "id": "PA-U09",
+   "area": "SOL",
+   "name": "Sludge blend tank (converted DAFT)",
+   "kind": "storage_tank",
+   "count": 1,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 97,
+    "page_label": "F-6",
+    "snippet": "sludge blend tank, two rotary screw thickeners"
+   }
+  },
+  {
+   "id": "PA-U10",
+   "area": "SOL",
+   "name": "Rotary screw thickeners",
+   "kind": "thickener",
+   "count": 2,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 97,
+    "page_label": "F-6",
+    "snippet": "two rotary screw thickeners"
+   }
+  },
+  {
+   "id": "PA-U11",
+   "area": "SOL",
+   "name": "Anaerobic digesters",
+   "kind": "digester",
+   "count": 2,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 97,
+    "page_label": "F-6",
+    "snippet": "two anaerobic digesters"
+   }
+  },
+  {
+   "id": "PA-U12",
+   "area": "SOL",
+   "name": "Digested sludge storage tank",
+   "kind": "storage_tank",
+   "count": 1,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 97,
+    "page_label": "F-6",
+    "snippet": "digested sludge storage tank"
+   }
+  },
+  {
+   "id": "PA-U13",
+   "area": "SOL",
+   "name": "Odor control unit (converted digester)",
+   "kind": "odor",
+   "count": 1,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 96,
+    "page_label": "F-5",
+    "snippet": "a digester was modified into an odor control unit"
+   }
+  },
+  {
+   "id": "PA-U14",
+   "area": "SOL",
+   "name": "Screw press",
+   "kind": "press",
+   "count": 1,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [
+    "BIO-001"
+   ],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 97,
+    "page_label": "F-6",
+    "snippet": "a screw press, and a belt filter press"
+   }
+  },
+  {
+   "id": "PA-U15",
+   "area": "SOL",
+   "name": "Belt filter press",
+   "kind": "press",
+   "count": 1,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [
+    "BIO-001"
+   ],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 97,
+    "page_label": "F-6",
+    "snippet": "a screw press, and a belt filter press"
+   }
+  },
+  {
+   "id": "PA-U16",
+   "area": "OUT",
+   "name": "Lined evaporation ponds",
+   "kind": "pond",
+   "count": 2,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 97,
+    "page_label": "F-6",
+    "snippet": "two lined evaporation ponds"
+   }
+  },
+  {
+   "id": "PA-R01",
+   "area": "PRI",
+   "name": "RETIRED: Biofilter and secondary clarifier",
+   "kind": "sec_clarifier",
+   "count": 1,
+   "count_basis": "stated",
+   "size": null,
+   "note": "removed/abandoned in upgrade",
+   "status": "Retired",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 96,
+    "page_label": "F-5",
+    "snippet": "bio filter and secondary clarifier"
+   }
+  },
+  {
+   "id": "PA-R02",
+   "area": "BIO",
+   "name": "RETIRED: Final clarifiers",
+   "kind": "sec_clarifier",
+   "count": 2,
+   "count_basis": "stated",
+   "size": null,
+   "note": "count assumed 2",
+   "status": "Retired",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 96,
+    "page_label": "F-5",
+    "snippet": "final clarifiers, tertiary"
+   }
+  },
+  {
+   "id": "PA-R03",
+   "area": "TERT",
+   "name": "RETIRED: Dual-media tertiary filters",
+   "kind": "filter",
+   "count": 1,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Retired",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 96,
+    "page_label": "F-5",
+    "snippet": "tertiary dual media filtration"
+   }
+  },
+  {
+   "id": "PA-R04",
+   "area": "DIS",
+   "name": "RETIRED: Chlorination / dechlorination",
+   "kind": "chlor_disinf",
+   "count": 1,
+   "count_basis": "stated",
+   "size": null,
+   "note": "chlorine only for membrane cleaning / recycled-water residual now",
+   "status": "Retired",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 96,
+    "page_label": "F-5",
+    "snippet": "chlorine disinfection and dechlorination"
+   }
+  },
+  {
+   "id": "PA-R05",
+   "area": "SOL",
+   "name": "RETIRED: Dissolved-air flotation thickener",
+   "kind": "thickener",
+   "count": 1,
+   "count_basis": "stated",
+   "size": null,
+   "note": "modified into sludge blend tank",
+   "status": "Retired",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 96,
+    "page_label": "F-5",
+    "snippet": "dissolved air floatation thickener (DAFT) was modified"
+   }
+  }
+ ],
+ "monitoring": [
+  {
+   "code": "INF-001",
+   "type": "Influent",
+   "description": "Influent wastewater prior to treatment",
+   "process_area": "PRE",
+   "cite_pdf_page": 60
+  },
+  {
+   "code": "EFF-001A",
+   "type": "Effluent",
+   "description": "tertiary treated wastewater effluent can be collected after all treatment processes and prior to entering the discharge pipeline",
+   "process_area": "DIS",
+   "cite_pdf_page": 61
+  },
+  {
+   "code": "EFF-001B",
+   "type": "Effluent",
+   "description": "At a point at the end of the discharge pipeline",
+   "process_area": "OUT",
+   "cite_pdf_page": 61
+  },
+  {
+   "code": "EFF-002",
+   "type": "Effluent (recycled)",
+   "description": "sample of title 22 recycled water",
+   "process_area": "REC",
+   "cite_pdf_page": 61
+  },
+  {
+   "code": "RSW-001",
+   "type": "Receiving Water",
+   "description": "At Fox Canyon Road",
+   "process_area": null,
+   "cite_pdf_page": 61
+  },
+  {
+   "code": "RSW-002",
+   "type": "Receiving Water",
+   "description": "At Mission",
+   "process_area": null,
+   "cite_pdf_page": 61
+  },
+  {
+   "code": "RSW-003",
+   "type": "Receiving Water",
+   "description": "At Marsh Street Bridge",
+   "process_area": null,
+   "cite_pdf_page": 61
+  },
+  {
+   "code": "RSW-004",
+   "type": "Receiving Water",
+   "description": "50 feet upstream of effluent structure discharge point",
+   "process_area": null,
+   "cite_pdf_page": 61
+  },
+  {
+   "code": "RSW-005",
+   "type": "Receiving Water",
+   "description": "immediately upstream of the confluence with Prefumo Canyon",
+   "process_area": null,
+   "cite_pdf_page": 61
+  },
+  {
+   "code": "RSW-006",
+   "type": "Receiving Water",
+   "description": "A location in Prefumo Canyon Creek",
+   "process_area": null,
+   "cite_pdf_page": 62
+  },
+  {
+   "code": "RSW-007",
+   "type": "Receiving Water",
+   "description": "0.5 miles downstream from effluent structure",
+   "process_area": null,
+   "cite_pdf_page": 62
+  },
+  {
+   "code": "RSW-008",
+   "type": "Receiving Water",
+   "description": "At Higuera Street Bridge",
+   "process_area": null,
+   "cite_pdf_page": 62
+  },
+  {
+   "code": "BIO-001",
+   "type": "Biosolids",
+   "description": "Biosolids at the last point in the biosolids handling process",
+   "process_area": "SOL",
+   "cite_pdf_page": 62
+  }
+ ],
+ "diagram_pages": [
+  36,
+  37
+ ],
+ "diagram_note": "Attachment C sheets \"Process Flow Diagram - Liquids and Solids 1 and 2\" (California Plant A, raster 1060x688 / 1337x877; labels mostly illegible)",
+ "source_pdf": "slo_PA-ORD-01.pdf"
+}
