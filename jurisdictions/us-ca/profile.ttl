@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# California profile notes. Not imported by the core graph.
+# These sentences used to sit on the core classes. They describe this dataset.
+
+@prefix uo: <https://w3id.org/utility-knowledge-layer/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/utility-knowledge-layer/jurisdiction/us-ca> a owl:Ontology ;
+    rdfs:label "California jurisdiction profile" ;
+    owl:versionInfo "0.2.0" ;
+    rdfs:comment "First-class profile for the committed California open-data extract. Sibling folders can describe other states." .
+
+uo:jurisdictionNote a owl:AnnotationProperty ;
+    rdfs:label "jurisdiction note" .
+
+uo:Limit uo:jurisdictionNote "In the California extract, machine-readable limits are copied from EPA ECHO, not recomputed." .
+
+uo:Parameter uo:jurisdictionNote "eSMR rows in this extract use a label. ECHO rows use an EPA parameter code and a label. A steward accepts the crosswalk." .
+
+uo:parameterCode uo:jurisdictionNote "ECHO rows in this extract carry an agency parameter code. The eSMR effluent file does not." .
+
+uo:resultQualifier uo:jurisdictionNote "In the eSMR file, ND has no result, and a less-than sign stores the reporting threshold as the result." .
+
+uo:violationCode uo:jurisdictionNote "ECHO rows in this extract may carry a violation code such as E90. The code is copied. It is not a new determination." .

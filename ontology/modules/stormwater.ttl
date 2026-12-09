@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Copyright 2026 utility-knowledge-layer contributors
+#
+# Optional stormwater module. MS4 is named as the permit program operators use.
+# No permit numbers from a real system are included.
+
+@prefix uo: <https://w3id.org/utility-knowledge-layer/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+uo:Ms4Program a owl:Class ;
+    rdfs:label "MS4 program" ;
+    rdfs:comment "A municipal separate storm sewer program: the organizational thing that holds an MS4 permit, outfalls, and practices. Not a particular city's permit." .
+
+uo:Ms4Permit a owl:Class ;
+    rdfs:subClassOf uo:Permit ;
+    rdfs:label "MS4 permit" ;
+    rdfs:comment "A stormwater permit for a municipal separate storm sewer system. The permit text stays in the permitting system." .
+
+uo:StormwaterOutfall a owl:Class ;
+    rdfs:subClassOf uo:Location ;
+    rdfs:label "stormwater outfall" ;
+    rdfs:comment "A point where a storm sewer discharges. This is a location, not a compliance determination." .
+
+uo:BestManagementPractice a owl:Class ;
+    rdfs:subClassOf uo:Asset ;
+    rdfs:label "best management practice" ;
+    rdfs:comment "A structural or operational practice the source lists for stormwater control, such as a basin or a sweeping route." .
+
+uo:DrainageArea a owl:Class ;
+    rdfs:subClassOf uo:Location ;
+    rdfs:label "drainage area" ;
+    rdfs:comment "The area that drains to an outfall or a practice, as the source delineates it." .

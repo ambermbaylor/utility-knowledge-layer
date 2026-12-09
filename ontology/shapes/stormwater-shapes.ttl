@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Copyright 2026 utility-knowledge-layer contributors
+
+@prefix uo: <https://w3id.org/utility-knowledge-layer/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+uo:Ms4ProgramShape a sh:NodeShape ;
+    sh:targetClass uo:Ms4Program ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+    ] .
+
+uo:StormwaterOutfallShape a sh:NodeShape ;
+    sh:targetClass uo:StormwaterOutfall ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path uo:hasSourceRecord ;
+        sh:minCount 1 ;
+    ] .
+
+uo:BestManagementPracticeShape a sh:NodeShape ;
+    sh:targetClass uo:BestManagementPractice ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+    ] .

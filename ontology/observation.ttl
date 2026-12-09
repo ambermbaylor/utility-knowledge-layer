@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Copyright 2026 utility-knowledge-layer contributors
+#
+# Sensor and time-series pattern for 0.2.0. uo:Measurement remains the
+# numeric result class from 0.1. Alignments to SOSA are in
+# ontology/alignments/standards-alignment.ttl and do not import SOSA.
+
+@prefix uo: <https://w3id.org/utility-knowledge-layer/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+uo:Sensor a owl:Class ;
+    rdfs:subClassOf uo:Asset ;
+    rdfs:label "sensor" ;
+    rdfs:comment "An instrument that produces a time series about one asset or location. The historian remains the system of record for the values." .
+
+uo:ObservableProperty a owl:Class ;
+    rdfs:label "observable property" ;
+    rdfs:comment "The characteristic a sensor is arranged to observe, such as free chlorine or wet-well level. This is the property, not one reading." .
+
+uo:Observation a owl:Class ;
+    rdfs:label "observation" ;
+    rdfs:comment "One result from a sensor at a result time. A laboratory uo:Measurement can sit beside an observation; this class does not replace it." .
+
+uo:madeBySensor a owl:ObjectProperty ;
+    rdfs:label "made by sensor" ;
+    rdfs:comment "The sensor that produced an observation." .
+
+uo:observedProperty a owl:ObjectProperty ;
+    rdfs:label "observed property" ;
+    rdfs:comment "The characteristic the observation is about." .
+
+uo:resultTime a owl:DatatypeProperty ;
+    rdfs:label "result time" ;
+    rdfs:comment "When the result became available, or the timestamp the historian stored." ;
+    rdfs:range xsd:dateTime .
+
+uo:phenomenonTime a owl:DatatypeProperty ;
+    rdfs:label "phenomenon time" ;
+    rdfs:comment "When the observed situation happened, if the source distinguishes it from the result time." ;
+    rdfs:range xsd:dateTime .
+
+uo:hasSimpleResult a owl:DatatypeProperty ;
+    rdfs:label "simple result" ;
+    rdfs:comment "The numeric result copied from the historian. The unit string stays on uo:unit. A QUDT IRI may also be attached with uo:unitIRI and is not an import of QUDT." ;
+    rdfs:range xsd:decimal .
+
+uo:unitIRI a owl:DatatypeProperty ;
+    rdfs:label "unit IRI" ;
+    rdfs:comment "An optional IRI for the unit, for example a QUDT unit IRI. The source unit string on uo:unit is still required when a shape says so." ;
+    rdfs:range xsd:anyURI .

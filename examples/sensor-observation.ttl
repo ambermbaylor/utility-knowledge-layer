@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Same fictional observation as examples/hearthfen.ttl, kept as a short SOSA example.
+# The alignment file maps these terms to SOSA. SOSA is not imported.
+
+@prefix uo: <https://w3id.org/utility-knowledge-layer/> .
+@prefix ex: <urn:uo:hearthfen:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:src-sensor a uo:SourceRecord ;
+    uo:sourceSystem "scada" ;
+    uo:localId "HF-CL2-01" ;
+    uo:sourceFile "scada/observations.csv" ;
+    uo:contentHash "sha256:abababababababababababababababababababababababababababababababab" ;
+    uo:pulledAt "2026-12-01T00:00:00Z"^^xsd:dateTime .
+
+ex:free-chlorine a uo:ObservableProperty ;
+    rdfs:label "free chlorine" .
+
+ex:sensor a uo:Sensor, uo:Asset ;
+    rdfs:label "Hearthfen clearwell chlorine sensor" ;
+    uo:canonicalId "urn:uo:hearthfen:asset:cl2-sensor" ;
+    uo:hasSourceRecord ex:src-sensor .
+
+ex:obs a uo:Observation ;
+    uo:madeBySensor ex:sensor ;
+    uo:observedProperty ex:free-chlorine ;
+    uo:resultTime "2026-12-01T06:00:00Z"^^xsd:dateTime ;
+    uo:hasSimpleResult "0.70"^^xsd:decimal ;
+    uo:unit "mg/L" ;
+    uo:unitIRI "http://qudt.org/vocab/unit/MilliGM-PER-L"^^xsd:anyURI .

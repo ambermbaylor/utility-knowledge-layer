@@ -14,13 +14,14 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/utility-knowledge-layer/> a owl:Ontology ;
-    owl:versionInfo "0.1.0" ;
+    owl:versionIRI <https://w3id.org/utility-knowledge-layer/0.2.0> ;
+    owl:versionInfo "0.2.0" ;
     rdfs:label "Utility Knowledge Layer" ;
     dcterms:title "Utility Knowledge Layer" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    rdfs:comment """A small shared vocabulary for water and wastewater utilities. Systems of record stay authoritative. This ontology names the concepts a crosswalk can point at. It does not contain a utility's data, and accepting a crosswalk must not edit this file.
+    rdfs:comment """A small shared vocabulary for water-sector utilities: drinking water, wastewater, stormwater, and recycled water. Systems of record stay authoritative. This ontology names the concepts a crosswalk can point at. It does not contain a utility's data, and accepting a crosswalk must not edit this file.
 
-The namespace is provisional until the maintainer registers a persistent IRI.""" .
+Jurisdiction profiles sit beside this file. The California profile is first-class and lives under jurisdictions/us-ca/. Other states add a sibling folder. The namespace is the chosen IRI. A ready-to-submit redirect is in docs/w3id-registration/ and has not been sent to w3id.org.""" .
 
 # ---------------------------------------------------------------------------
 # Annotation properties
@@ -71,11 +72,11 @@ uo:Permit a owl:Class ;
 
 uo:Limit a owl:Class ;
     rdfs:label "limit" ;
-    rdfs:comment "A numeric bound on a characteristic at a location, usually issued under a permit. A limit is not itself a measurement. In the California sample the machine-readable limits are copied from ECHO, not recomputed." .
+    rdfs:comment "A numeric bound on a characteristic at a location, usually issued under a permit. A limit is not itself a measurement. Copy the source system's number; do not recompute a compliance result in this vocabulary." .
 
 uo:Parameter a owl:Class ;
     rdfs:label "parameter" ;
-    rdfs:comment "What was measured: a named characteristic, and an agency code when a source provides one. eSMR uses a label. ECHO uses an EPA parameter code and its own label. A steward accepts the crosswalk. Near-spellings such as BOD and COD stay proposals." .
+    rdfs:comment "What was measured: a named characteristic, and an agency code when a source provides one. A steward accepts the crosswalk between two labels. Near-spellings stay proposals until a person accepts them." .
 
 uo:Unit a owl:Class ;
     rdfs:label "unit" ;
@@ -319,12 +320,12 @@ uo:unit a owl:DatatypeProperty ;
 
 uo:parameterCode a owl:DatatypeProperty ;
     rdfs:label "parameter code" ;
-    rdfs:comment "An agency parameter code when the source has one, such as an ECHO parameter code. eSMR rows in this sample do not carry that code." ;
+    rdfs:comment "An agency parameter code when the source has one, copied as written." ;
     rdfs:range xsd:string .
 
 uo:resultQualifier a owl:DatatypeProperty ;
     rdfs:label "result qualifier" ;
-    rdfs:comment "The source qualifier. In eSMR, ND has no result, and a less-than sign stores the reporting threshold as the result." ;
+    rdfs:comment "The source qualifier, copied as written. An empty non-detect and a threshold stored in the result are not the same kind of number." ;
     rdfs:range xsd:string .
 
 uo:statisticalBasis a owl:DatatypeProperty ;
@@ -339,7 +340,7 @@ uo:percentOver a owl:DatatypeProperty ;
 
 uo:violationCode a owl:DatatypeProperty ;
     rdfs:label "violation code" ;
-    rdfs:comment "The violation code recorded by the source system, such as E90 on an ECHO row." ;
+    rdfs:comment "The violation code recorded by the source system, copied as written. This vocabulary does not assign a new violation." ;
     rdfs:range xsd:string .
 
 uo:amount a owl:DatatypeProperty ;

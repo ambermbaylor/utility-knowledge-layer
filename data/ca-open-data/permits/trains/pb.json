@@ -1,0 +1,388 @@
+{
+ "key": "pb",
+ "site": "California Plant B",
+ "short": "PB",
+ "order": "PB-ORD-01",
+ "npdes": "PB-NPDES",
+ "wdid": "PB-WDID",
+ "ciwqs_place_id": "PB-PLACE",
+ "esmr_facility_place_id": "PB-PLACE",
+ "regional_board": "Region PB",
+ "order_url": "permit-url-withheld",
+ "adopted": "2023-03-08",
+ "effective": "2023-05-01",
+ "expires": "2028-04-30",
+ "flows": {
+  "design_adwf_mgd": 4.0,
+  "peak_wet_weather_mgd": 15.0,
+  "avg_2021_mgd": 1.52
+ },
+ "flows_cite": {
+  "pdf_page": 62,
+  "page_label": "F-4",
+  "snippet": "average dry weather design capacity of 4 MGD"
+ },
+ "service": "Municipal collection system. Identifying service details withheld.",
+ "service_cite": {
+  "pdf_page": 61,
+  "page_label": "F-3",
+  "snippet": "three pump stations"
+ },
+ "receiving": "Receiving water PB",
+ "receiving_cite": {
+  "pdf_page": 4,
+  "page_label": "",
+  "snippet": "initial dilution of at least 79:1"
+ },
+ "era": {
+  "plant": [
+   1982,
+   1992
+  ],
+  "upgrade": [
+   2004,
+   2018
+  ]
+ },
+ "units": [
+  {
+   "id": "PB-U01",
+   "area": "PRE",
+   "name": "Influent pump station",
+   "kind": "pump_station",
+   "count": 4,
+   "count_basis": "diagram",
+   "size": {
+    "pumps": 4
+   },
+   "note": "pump count read from low-res Fig C-1 (verify)",
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 27,
+    "page_label": "C-1/C-2 (diagram)",
+    "source": "diagram image"
+   }
+  },
+  {
+   "id": "PB-U02",
+   "area": "PRE",
+   "name": "Bar screens",
+   "kind": "screen",
+   "count": 2,
+   "count_basis": "diagram",
+   "size": null,
+   "note": "screening stated in text; count of 2 channels read from diagram (verify)",
+   "status": "Active",
+   "monitoring_points": [
+    "INF-001"
+   ],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 62,
+    "page_label": "F-4",
+    "snippet": "consists of screening, grit removal, primary clarification"
+   }
+  },
+  {
+   "id": "PB-U03",
+   "area": "PRE",
+   "name": "Grit tanks (with grit pumps and washer)",
+   "kind": "grit",
+   "count": 2,
+   "count_basis": "diagram",
+   "size": null,
+   "note": "2 grit tanks read from Fig C-1 (verify)",
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 27,
+    "page_label": "C-1/C-2 (diagram)",
+    "source": "diagram image"
+   }
+  },
+  {
+   "id": "PB-U04",
+   "area": "PRI",
+   "name": "Primary clarifiers",
+   "kind": "pri_clarifier",
+   "count": 4,
+   "count_basis": "stated",
+   "size": {
+    "No.4_future_equalization_gal": 160000
+   },
+   "note": "\"No. 4 (currently unused)\" implies >= 4 units; No. 4 would be rehabilitated as a 160,000 gal equalization basin",
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 62,
+    "page_label": "F-4",
+    "snippet": "primary clarifier No. 4 (currently unused)"
+   }
+  },
+  {
+   "id": "PB-U05",
+   "area": "BIO",
+   "name": "Activated-sludge aeration basins",
+   "kind": "aeration",
+   "count": 2,
+   "count_basis": "stated",
+   "size": {
+    "No.2_future_storage_gal": 260000
+   },
+   "note": "existing + new basin per diagram; No. 2 would become 260,000 gal recycled-water storage",
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 63,
+    "page_label": "F-5",
+    "snippet": "Aeration Basin No. 2 would be rehabilitated"
+   }
+  },
+  {
+   "id": "PB-U06",
+   "area": "BIO",
+   "name": "Secondary clarifiers (circular)",
+   "kind": "sec_clarifier",
+   "count": 2,
+   "count_basis": "diagram",
+   "size": null,
+   "note": "2 circular clarifiers read from Fig C-1; RAS/WAS pumps in Mechanical Building No. 2 (verify)",
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 27,
+    "page_label": "C-1/C-2 (diagram)",
+    "source": "diagram image"
+   }
+  },
+  {
+   "id": "PB-U07",
+   "area": "DIS",
+   "name": "Chlorination (sodium hypochlorite) and contact tank",
+   "kind": "chlor_disinf",
+   "count": 1,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [
+    "EFF-001D"
+   ],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 62,
+    "page_label": "F-4",
+    "snippet": "chlorination by sodium hypochlorite, and dechlorination by sodium bisulfite"
+   }
+  },
+  {
+   "id": "PB-U08",
+   "area": "DIS",
+   "name": "Dechlorination (sodium bisulfite)",
+   "kind": "dechlor",
+   "count": 1,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [
+    "EFF-001"
+   ],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 62,
+    "page_label": "F-4",
+    "snippet": "dechlorination by sodium bisulfite"
+   }
+  },
+  {
+   "id": "PB-U09",
+   "area": "OUT",
+   "name": "Effluent pumping station",
+   "kind": "pump_station",
+   "count": 4,
+   "count_basis": "diagram",
+   "size": null,
+   "note": "effluent pump count read from diagram (verify)",
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 27,
+    "page_label": "C-1/C-2 (diagram)",
+    "source": "diagram image"
+   }
+  },
+  {
+   "id": "PB-U10",
+   "area": "OUT",
+   "name": "Ocean outfall (Discharge Point 001)",
+   "kind": "outfall",
+   "count": 1,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [
+    "EFF-001"
+   ],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 4,
+    "page_label": "",
+    "snippet": "initial dilution of at least 79:1"
+   }
+  },
+  {
+   "id": "PB-U11",
+   "area": "SOL",
+   "name": "Rotary drum thickener",
+   "kind": "thickener",
+   "count": 1,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 62,
+    "page_label": "F-4",
+    "snippet": "rotary drum thickener. The thickened solids are pumped to two anaerobic digester"
+   }
+  },
+  {
+   "id": "PB-U12",
+   "area": "SOL",
+   "name": "Anaerobic digesters",
+   "kind": "digester",
+   "count": 2,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 62,
+    "page_label": "F-4",
+    "snippet": "pumped to two anaerobic digesters"
+   }
+  },
+  {
+   "id": "PB-U13",
+   "area": "SOL",
+   "name": "Belt filter press",
+   "kind": "press",
+   "count": 1,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 62,
+    "page_label": "F-4",
+    "snippet": "dewatered via a belt filter press prior to landfill disposal"
+   }
+  },
+  {
+   "id": "PB-U14",
+   "area": "REC",
+   "name": "Planned recycled-water treatment (UF/RO/UV) - NOT BUILT",
+   "kind": "planned",
+   "count": 1,
+   "count_basis": "stated",
+   "size": null,
+   "note": "Order accounts for a possible future project; monitoring location REC-001 exists in permit with no plant asset",
+   "status": "Planned",
+   "monitoring_points": [
+    "REC-001"
+   ],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 62,
+    "page_label": "F-4",
+    "snippet": "Discharger is evaluating development of a recycled"
+   }
+  }
+ ],
+ "monitoring": [
+  {
+   "code": "INF-001",
+   "type": "Influent",
+   "description": "A point in the treatment plant headworks at which all waste",
+   "process_area": "PRE",
+   "cite_pdf_page": 44
+  },
+  {
+   "code": "EFF-001",
+   "type": "Effluent",
+   "description": "A point following all treatment, including dechlorination",
+   "process_area": "OUT",
+   "cite_pdf_page": 44
+  },
+  {
+   "code": "EFF-001D",
+   "type": "Effluent",
+   "description": "A point after disinfection is complete",
+   "process_area": "DIS",
+   "cite_pdf_page": 44
+  },
+  {
+   "code": "REC-001",
+   "type": "Effluent (recycled)",
+   "description": "Any point after full treatment, including disinfection, that",
+   "process_area": "REC",
+   "cite_pdf_page": 44
+  },
+  {
+   "code": "RSW-001",
+   "type": "Receiving Water",
+   "description": "The northeast corner of a 500-foot by 500-foot square",
+   "process_area": null,
+   "cite_pdf_page": 44
+  },
+  {
+   "code": "RSW-002",
+   "type": "Receiving Water",
+   "description": "The southeast corner of a 500-foot by 500-foot square",
+   "process_area": null,
+   "cite_pdf_page": 44
+  },
+  {
+   "code": "RSW-003",
+   "type": "Receiving Water",
+   "description": "The southwest corner of a 500-foot by 500-foot square",
+   "process_area": null,
+   "cite_pdf_page": 44
+  },
+  {
+   "code": "RSW-004",
+   "type": "Receiving Water",
+   "description": "The northwest corner of a 500-foot by 500-foot square",
+   "process_area": null,
+   "cite_pdf_page": 44
+  },
+  {
+   "code": "RSW-005",
+   "type": "Receiving Water",
+   "description": "A reference location approximately 7,500 feet north",
+   "process_area": null,
+   "cite_pdf_page": 44
+  }
+ ],
+ "diagram_pages": [
+  27,
+  28
+ ],
+ "diagram_note": "Fig C-1 (process flow, low-res 620x763 scan) and Fig C-2 (proposed recycled-water diagram)",
+ "source_pdf": "sam_PB-ORD-01.pdf"
+}

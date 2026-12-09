@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Copyright 2026 utility-knowledge-layer contributors
+
+@prefix uo: <https://w3id.org/utility-knowledge-layer/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+uo:PublicWaterSystemShape a sh:NodeShape ;
+    sh:targetClass uo:PublicWaterSystem ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path uo:systemIdentifier ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^[A-Z]{2}-[A-Z0-9-]{2,32}$" ;
+        sh:message "Use a fictional or source system id. Do not invent a real federal number." ;
+    ] ;
+    sh:property [
+        sh:path uo:regulatoryProgram ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] .
+
+uo:WaterSystemFacilityShape a sh:NodeShape ;
+    sh:targetClass uo:WaterSystemFacility ;
+    sh:property [
+        sh:path uo:facilityIdentifier ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:pattern "^[A-Z]{2}-[A-Z0-9-]{2,32}$" ;
+    ] .

@@ -10,5 +10,6 @@ dist/
 *.egg-info/
 .coverage
 htmlcov/
-data/ca-open-data/
+data/ca-open-data/fetch-output/
+data/ca-open-data/private/
 *.pdf

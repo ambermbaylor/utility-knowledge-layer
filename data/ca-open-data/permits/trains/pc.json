@@ -1,0 +1,707 @@
+{
+ "key": "pc",
+ "site": "California Plant C",
+ "short": "PC",
+ "order": "PC-ORD-01",
+ "npdes": "PC-NPDES",
+ "wdid": "PC-WDID",
+ "ciwqs_place_id": "PC-PLACE",
+ "esmr_facility_place_id": "PC-PLACE",
+ "regional_board": "Region PC",
+ "order_url": "permit-url-withheld",
+ "adopted": "2025-06-20",
+ "effective": "2025-08-01",
+ "expires": "2030-07-31",
+ "flows": {
+  "design_adwf_mgd": 7.5,
+  "recycled_to_conaway_mgd": 1.8
+ },
+ "flows_cite": {
+  "pdf_page": 85,
+  "page_label": "F-4",
+  "snippet": "design average dry weather flow capacity of the Facility is 7.5 MGD"
+ },
+ "service": "Municipal collection system. Identifying service details withheld.",
+ "service_cite": {
+  "pdf_page": 85,
+  "page_label": "F-4",
+  "snippet": "serves a population of approximately 68,000"
+ },
+ "receiving": "Receiving water PC",
+ "receiving_cite": {
+  "pdf_page": 86,
+  "page_label": "F-5",
+  "snippet": "California Plant C at Discharge Point 001"
+ },
+ "era": {
+  "plant": [
+   1998,
+   2008
+  ],
+  "upgrade": [
+   2016,
+   2018
+  ]
+ },
+ "units": [
+  {
+   "id": "PC-U01",
+   "area": "PRE",
+   "name": "Influent pump station",
+   "kind": "pump_station",
+   "count": 4,
+   "count_basis": "assumed",
+   "size": null,
+   "note": "shown on diagram; pump count not stated (assumed)",
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 33,
+    "page_label": "C-1/C-2 (diagram)",
+    "source": "diagram image"
+   }
+  },
+  {
+   "id": "PC-U02",
+   "area": "PRE",
+   "name": "Headworks mechanical bar screens",
+   "kind": "screen",
+   "count": 2,
+   "count_basis": "assumed",
+   "size": null,
+   "note": "count not stated (assumed 2)",
+   "status": "Active",
+   "monitoring_points": [
+    "INF-001"
+   ],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 85,
+    "page_label": "F-4",
+    "snippet": "headworks with a mechanical bar screen"
+   }
+  },
+  {
+   "id": "PC-U03",
+   "area": "PRE",
+   "name": "Aerated grit removal",
+   "kind": "grit",
+   "count": 2,
+   "count_basis": "assumed",
+   "size": null,
+   "note": "count not stated (assumed)",
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 86,
+    "page_label": "F-5",
+    "snippet": "grit removal, primary sedimentation"
+   }
+  },
+  {
+   "id": "PC-U04",
+   "area": "PRI",
+   "name": "Primary sedimentation basins",
+   "kind": "pri_clarifier",
+   "count": 2,
+   "count_basis": "assumed",
+   "size": null,
+   "note": "count not stated (assumed)",
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 86,
+    "page_label": "F-5",
+    "snippet": "primary sedimentation"
+   }
+  },
+  {
+   "id": "PC-U05",
+   "area": "PRI",
+   "name": "Primary effluent pump station",
+   "kind": "pump_station",
+   "count": 3,
+   "count_basis": "assumed",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 33,
+    "page_label": "C-1/C-2 (diagram)",
+    "source": "diagram image"
+   }
+  },
+  {
+   "id": "PC-U06",
+   "area": "BIO",
+   "name": "Aeration basins (nitrification/denitrification)",
+   "kind": "aeration",
+   "count": 2,
+   "count_basis": "assumed",
+   "size": null,
+   "note": "count not stated (assumed)",
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": [
+    2016,
+    2018
+   ],
+   "cite": {
+    "pdf_page": 86,
+    "page_label": "F-5",
+    "snippet": "aeration basins including nitrification and denitrification"
+   }
+  },
+  {
+   "id": "PC-U07",
+   "area": "BIO",
+   "name": "Secondary clarifiers",
+   "kind": "sec_clarifier",
+   "count": 3,
+   "count_basis": "assumed",
+   "size": null,
+   "note": "count not stated (assumed)",
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": [
+    2016,
+    2018
+   ],
+   "cite": {
+    "pdf_page": 86,
+    "page_label": "F-5",
+    "snippet": "secondary clarification, tertiary filtration"
+   }
+  },
+  {
+   "id": "PC-U08",
+   "area": "TERT",
+   "name": "Tertiary filtration",
+   "kind": "filter",
+   "count": 4,
+   "count_basis": "assumed",
+   "size": null,
+   "note": "count not stated (assumed)",
+   "status": "Active",
+   "monitoring_points": [
+    "FIL-001"
+   ],
+   "install_era": [
+    2016,
+    2018
+   ],
+   "cite": {
+    "pdf_page": 86,
+    "page_label": "F-5",
+    "snippet": "tertiary filtration, chlorine disinfection with sodium hypochlorite"
+   }
+  },
+  {
+   "id": "PC-U09",
+   "area": "DIS",
+   "name": "Chlorine disinfection (sodium hypochlorite)",
+   "kind": "chlor_disinf",
+   "count": 1,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": [
+    2016,
+    2018
+   ],
+   "cite": {
+    "pdf_page": 86,
+    "page_label": "F-5",
+    "snippet": "chlorine disinfection with sodium hypochlorite"
+   }
+  },
+  {
+   "id": "PC-U10",
+   "area": "DIS",
+   "name": "Dechlorination (sodium bisulfite)",
+   "kind": "dechlor",
+   "count": 1,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": [
+    2016,
+    2018
+   ],
+   "cite": {
+    "pdf_page": 86,
+    "page_label": "F-5",
+    "snippet": "dechlorination with sodium bisulfite"
+   }
+  },
+  {
+   "id": "PC-U11",
+   "area": "DIS",
+   "name": "Reaeration",
+   "kind": "reaeration",
+   "count": 1,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [
+    "EFF-001"
+   ],
+   "install_era": [
+    2016,
+    2018
+   ],
+   "cite": {
+    "pdf_page": 86,
+    "page_label": "F-5",
+    "snippet": "dechlorination with sodium bisulfite, and reaeration"
+   }
+  },
+  {
+   "id": "PC-U12",
+   "area": "OUT",
+   "name": "Final effluent pump station",
+   "kind": "pump_station",
+   "count": 3,
+   "count_basis": "assumed",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [
+    "EFF-001"
+   ],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 33,
+    "page_label": "C-1/C-2 (diagram)",
+    "source": "diagram image"
+   }
+  },
+  {
+   "id": "PC-U13",
+   "area": "REC",
+   "name": "Recycled water pump station",
+   "kind": "pump_station",
+   "count": 2,
+   "count_basis": "assumed",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 33,
+    "page_label": "C-1/C-2 (diagram)",
+    "source": "diagram image"
+   }
+  },
+  {
+   "id": "PC-U14",
+   "area": "REC",
+   "name": "Recycled water storage ponds",
+   "kind": "pond",
+   "count": 2,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [
+    "RPD-001",
+    "RPD-002",
+    "LND-003"
+   ],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 87,
+    "page_label": "F-6",
+    "snippet": "Two unlined recycled water storage ponds"
+   }
+  },
+  {
+   "id": "PC-U15",
+   "area": "STO",
+   "name": "Emergency storage ponds (12 MG and 37 MG)",
+   "kind": "pond",
+   "count": 2,
+   "count_basis": "stated",
+   "size": {
+    "pond1_MG": 12,
+    "pond2_MG": 37
+   },
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [
+    "ESP-001",
+    "ESP-002"
+   ],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 87,
+    "page_label": "F-6",
+    "snippet": "Table F-2 Pond Volumes"
+   }
+  },
+  {
+   "id": "PC-U16",
+   "area": "STO",
+   "name": "Stormwater/auxiliary emergency storage ponds (20 + 60 MG)",
+   "kind": "pond",
+   "count": 3,
+   "count_basis": "stated",
+   "size": {
+    "pond1_MG": 20,
+    "ponds2_3_MG": 60
+   },
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [
+    "PND-007",
+    "PND-008",
+    "PND-009",
+    "LND-002"
+   ],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 87,
+    "page_label": "F-6",
+    "snippet": "Table F-2 Pond Volumes"
+   }
+  },
+  {
+   "id": "PC-U17",
+   "area": "STO",
+   "name": "Stormwater basin (1.9 MG) and diversion pump station",
+   "kind": "pond",
+   "count": 1,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 87,
+    "page_label": "F-6",
+    "snippet": "Table F-2 Pond Volumes"
+   }
+  },
+  {
+   "id": "PC-U18",
+   "area": "STO",
+   "name": "Transfer Structure 3",
+   "kind": "storage_tank",
+   "count": 1,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 87,
+    "page_label": "F-6",
+    "snippet": "Transfer Structure 3 at the Facility receives"
+   }
+  },
+  {
+   "id": "PC-U19",
+   "area": "OUT",
+   "name": "Plant C wetlands (wastewater tract 81 MG; tracts 6 and 7)",
+   "kind": "pond",
+   "count": 1,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [
+    "WTL-001",
+    "WTL-002"
+   ],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 87,
+    "page_label": "F-6",
+    "snippet": "Table F-2 Pond Volumes"
+   }
+  },
+  {
+   "id": "PC-U20",
+   "area": "SOL",
+   "name": "Rotary drum thickeners",
+   "kind": "thickener",
+   "count": 2,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 88,
+    "page_label": "F-7",
+    "snippet": "two rotary drum thickeners"
+   }
+  },
+  {
+   "id": "PC-U21",
+   "area": "SOL",
+   "name": "Anaerobic digesters",
+   "kind": "digester",
+   "count": 2,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 88,
+    "page_label": "F-7",
+    "snippet": "two anaerobic digesters"
+   }
+  },
+  {
+   "id": "PC-U22",
+   "area": "SOL",
+   "name": "Digested sludge holding tanks",
+   "kind": "storage_tank",
+   "count": 2,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 88,
+    "page_label": "F-7",
+    "snippet": "two sludge holding tanks"
+   }
+  },
+  {
+   "id": "PC-U23",
+   "area": "SOL",
+   "name": "Screw presses",
+   "kind": "press",
+   "count": 2,
+   "count_basis": "stated",
+   "size": null,
+   "note": null,
+   "status": "Active",
+   "monitoring_points": [
+    "BIO-001"
+   ],
+   "install_era": null,
+   "cite": {
+    "pdf_page": 88,
+    "page_label": "F-7",
+    "snippet": "two screw presses"
+   }
+  }
+ ],
+ "monitoring": [
+  {
+   "code": "INF-001",
+   "type": "Influent",
+   "description": "A location, after screening, where a representative sample of the influent",
+   "process_area": "PRE",
+   "cite_pdf_page": 47
+  },
+  {
+   "code": "EFF-001",
+   "type": "Effluent",
+   "description": "downstream from the last treatment process prior to being discharged to California Plant C (also DP 003)",
+   "process_area": "DIS",
+   "cite_pdf_page": 47
+  },
+  {
+   "code": "EFF-002",
+   "type": "Effluent",
+   "description": "downstream from the last connection through which wastes can be admitted to the outfall before discharge to the California Plant C",
+   "process_area": "OUT",
+   "cite_pdf_page": 47
+  },
+  {
+   "code": "WTL-001",
+   "type": "Effluent",
+   "description": "disinfected, tertiary effluent prior to discharge to the wastewater tracts at the Plant C wetlands",
+   "process_area": "OUT",
+   "cite_pdf_page": 48
+  },
+  {
+   "code": "LND-002",
+   "type": "Land discharge",
+   "description": "undisinfected primary, secondary, tertiary effluent prior to discharge to the Stormwater/Auxiliary Emergency Storage Ponds",
+   "process_area": "STO",
+   "cite_pdf_page": 48
+  },
+  {
+   "code": "LND-003",
+   "type": "Land discharge",
+   "description": "disinfected tertiary effluent prior to discharge to the Recycled Water Storage Ponds",
+   "process_area": "REC",
+   "cite_pdf_page": 48
+  },
+  {
+   "code": "RSW-001U",
+   "type": "Receiving Water",
+   "description": "California Plant C, approximately 200 feet upstream",
+   "process_area": null,
+   "cite_pdf_page": 48
+  },
+  {
+   "code": "RSW-001D",
+   "type": "Receiving Water",
+   "description": "California Plant C, approximately 200 feet downstream",
+   "process_area": null,
+   "cite_pdf_page": 48
+  },
+  {
+   "code": "RSW-002U",
+   "type": "Receiving Water",
+   "description": "California Plant C, approximately 30 feet upstream",
+   "process_area": null,
+   "cite_pdf_page": 48
+  },
+  {
+   "code": "RSW-002D",
+   "type": "Receiving Water",
+   "description": "California Plant C, approximately 375 feet downstream",
+   "process_area": null,
+   "cite_pdf_page": 48
+  },
+  {
+   "code": "RSW-003D",
+   "type": "Receiving Water",
+   "description": "California Plant C, approximately 800 feet downstream",
+   "process_area": null,
+   "cite_pdf_page": 48
+  },
+  {
+   "code": "RGW-001",
+   "type": "Groundwater",
+   "description": "Groundwater Monitoring Well 1",
+   "process_area": null,
+   "cite_pdf_page": 48
+  },
+  {
+   "code": "RGW-002",
+   "type": "Groundwater",
+   "description": "Groundwater Monitoring Well 2",
+   "process_area": null,
+   "cite_pdf_page": 48
+  },
+  {
+   "code": "RGW-003",
+   "type": "Groundwater",
+   "description": "Groundwater Monitoring Well 3",
+   "process_area": null,
+   "cite_pdf_page": 48
+  },
+  {
+   "code": "RGW-004",
+   "type": "Groundwater",
+   "description": "Groundwater Monitoring Well 4",
+   "process_area": null,
+   "cite_pdf_page": 48
+  },
+  {
+   "code": "RGW-005",
+   "type": "Groundwater",
+   "description": "Groundwater Monitoring Well 5",
+   "process_area": null,
+   "cite_pdf_page": 48
+  },
+  {
+   "code": "RGW-006",
+   "type": "Groundwater",
+   "description": "Groundwater Monitoring Well 6",
+   "process_area": null,
+   "cite_pdf_page": 48
+  },
+  {
+   "code": "FIL-001",
+   "type": "Internal",
+   "description": "effluent from the tertiary filtration system immediately downstream of the filters and prior to the chlorine disinfection system",
+   "process_area": "TERT",
+   "cite_pdf_page": 49
+  },
+  {
+   "code": "BIO-001",
+   "type": "Biosolids",
+   "description": "A composite of locations where representative samples of biosolids",
+   "process_area": "SOL",
+   "cite_pdf_page": 49
+  },
+  {
+   "code": "WTL-002",
+   "type": "Internal",
+   "description": "Pond Monitoring in Plant C wetlands Wastewater Tracts",
+   "process_area": "OUT",
+   "cite_pdf_page": 49
+  },
+  {
+   "code": "ESP-001",
+   "type": "Pond",
+   "description": "Pond Monitoring in Emergency Storage Pond 1",
+   "process_area": "STO",
+   "cite_pdf_page": 49
+  },
+  {
+   "code": "ESP-002",
+   "type": "Pond",
+   "description": "Pond Monitoring in Emergency Storage Pond 2",
+   "process_area": "STO",
+   "cite_pdf_page": 49
+  },
+  {
+   "code": "PND-007",
+   "type": "Pond",
+   "description": "Pond Monitoring in Stormwater/Auxiliary Emergency Storage Pond 1",
+   "process_area": "STO",
+   "cite_pdf_page": 49
+  },
+  {
+   "code": "PND-008",
+   "type": "Pond",
+   "description": "Pond Monitoring in Stormwater/Auxiliary Emergency Storage Pond 2",
+   "process_area": "STO",
+   "cite_pdf_page": 49
+  },
+  {
+   "code": "PND-009",
+   "type": "Pond",
+   "description": "Pond Monitoring in Stormwater/Auxiliary Emergency Storage Pond 3",
+   "process_area": "STO",
+   "cite_pdf_page": 49
+  },
+  {
+   "code": "RPD-001",
+   "type": "Pond",
+   "description": "Pond Monitoring in Recycled Water Storage Pond 1",
+   "process_area": "REC",
+   "cite_pdf_page": 49
+  },
+  {
+   "code": "RPD-002",
+   "type": "Pond",
+   "description": "Pond Monitoring in Recycled Water Storage Pond 2",
+   "process_area": "REC",
+   "cite_pdf_page": 49
+  }
+ ],
+ "diagram_pages": [
+  33
+ ],
+ "diagram_note": "Attachment C - Liquid Flow Schematic (Fig ER-4, Title 22 Report; clear vector-quality graphic, 1 page)",
+ "source_pdf": "davis_PC-ORD-01.pdf"
+}

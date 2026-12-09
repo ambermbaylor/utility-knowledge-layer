@@ -20,5 +20,9 @@ jobs:
         run: python -m pip install -e ".[dev]"
       - name: Pytest
         run: python -m pytest
+      - name: Scale test
+        run: python -m pytest -m slow -o addopts=-q
+      - name: SHACL on the ontology
+        run: python -m utility_knowledge_layer validate
       - name: Offline demo
         run: python -m utility_knowledge_layer demo

@@ -5,53 +5,24 @@ Scores are inputs to a steward. They never write the ontology.
 
 from __future__ import annotations
 
+import os
 import re
 from dataclasses import dataclass
 from difflib import SequenceMatcher
+from pathlib import Path
+
+import yaml
 
 from utility_knowledge_layer.ingest import Record
 
-TOKEN_MAP = {
-    "wtr": "water",
-    "serv": "service",
-    "svc": "service",
-    "no": "number",
-    "blwr": "blower",
-    "mtr": "meter",
-    "gen": "generator",
-    "clar": "clarifier",
-    "hs": "high service",
-    "hsp": "high service pump",
-    "rw": "raw water",
-    "rwp": "raw water pump",
-    "eff": "effluent",
-    "hdr": "header",
-    "ps": "pump station",
-    "wrf": "water reclamation facility",
-    "wtp": "water plant",
+# Filled by load_matcher_profile(). The committed default is the Brindleglass demo.
+TOKEN_MAP: dict[str, str] = {}
+CODE_PATTERNS: list[tuple[str, dict[str, str]]] = []
+POINT_CODE_RULES: dict[str, list[str]] = {
+    "finished_prefixes": [],
+    "effluent_prefixes": [],
+    "effluent_exact": [],
 }
-
-# Longer / more specific patterns first.
-CODE_PATTERNS: list[tuple[str, dict[str, str]]] = [
-    (r"^P-HS-(\d+)$", {"type": "pump", "context": "high_service"}),
-    (r"^P-HS-HDR$", {"type": "pump", "context": "high_service", "header": "yes"}),
-    (r"^HSP(\d+)_", {"type": "pump", "context": "high_service"}),
-    (r"^HSP_HDR", {"type": "pump", "context": "high_service", "header": "yes"}),
-    (r"^PUMP_HS_(\d+)$", {"type": "pump", "context": "high_service"}),
-    (r"^RWPA$", {"type": "pump", "context": "raw_water", "index": "a"}),
-    (r"^RWP_A", {"type": "pump", "context": "raw_water", "index": "a"}),
-    (r"^RW_PUMP_([A-D])$", {"type": "pump", "context": "raw_water"}),
-    (r"^BLWR-?(\d+)$", {"type": "blower", "context": "aeration"}),
-    (r"^BLWR(\d+)_", {"type": "blower", "context": "aeration"}),
-    (r"^AB-(\d+)$", {"type": "blower", "context": "aeration"}),
-    (r"^GEN_BLDG_(\d+)$", {"type": "generator", "context": "emergency"}),
-    (r"^GEN-?(\d+)$", {"type": "generator", "context": "emergency"}),
-    (r"^GEN(\d+)_", {"type": "generator", "context": "emergency"}),
-    (r"^EFF-MTR$", {"type": "meter", "context": "effluent"}),
-    (r"^EFF_FLOW", {"type": "meter", "context": "effluent"}),
-    (r"^MTR_EFF", {"type": "meter", "context": "effluent"}),
-    (r"^CLAR_(\d+)$", {"type": "clarifier", "context": "secondary"}),
-]
 
 LEGAL_SUFFIXES = {
     "inc",
@@ -232,7 +203,8 @@ def point_role(record: Record) -> tuple[str | None, str]:
     code = record.local_id.upper()
     blob = " ".join([name, site, matrix])
     note = ""
-    if "drinking water" in matrix or "finished" in blob or code.startswith("SP-FW"):
+    finished_code = any(code.startswith(prefix.upper()) for prefix in POINT_CODE_RULES["finished_prefixes"])
+    if "drinking water" in matrix or "finished" in blob or finished_code:
         role = "finished_water"
         if "EFF" in code and "finished" in blob:
             note = (
@@ -245,8 +217,8 @@ def point_role(record: Record) -> tuple[str | None, str]:
         "outfall" in blob
         or "reclamation" in blob
         or "wastewater" in matrix
-        or code.startswith("SP-EFF")
-        or code == "WRF_OUT"
+        or any(code.startswith(prefix.upper()) for prefix in POINT_CODE_RULES["effluent_prefixes"])
+        or code in POINT_CODE_RULES["effluent_exact"]
     ):
         return "wrf_effluent", note
     return None, note
@@ -301,6 +273,38 @@ def _apply_label(parsed: Signature, normalized: str) -> None:
         parsed.index = _index_token(match.group(1))
 
 
+def load_matcher_profile(path: str | Path | None = None) -> Path:
+    """Load equipment abbreviations. Another utility passes its own file.
+
+    The default file is config/matcher-profile.yaml. Set
+    UTILITY_KNOWLEDGE_LAYER_MATCHER_PROFILE to use a different file for this process.
+    """
+    global TOKEN_MAP, CODE_PATTERNS, POINT_CODE_RULES
+    if path is None:
+        env = os.environ.get("UTILITY_KNOWLEDGE_LAYER_MATCHER_PROFILE")
+        if env:
+            path = Path(env)
+        else:
+            from utility_knowledge_layer.paths import repo_root
+
+            path = repo_root() / "config" / "matcher-profile.yaml"
+    path = Path(path)
+    document = yaml.safe_load(path.read_text(encoding="utf-8"))
+    TOKEN_MAP = {str(key): str(value) for key, value in document["token_map"].items()}
+    patterns: list[tuple[str, dict[str, str]]] = []
+    for item in document["code_patterns"]:
+        fields = {str(key): str(value) for key, value in item.items() if key != "pattern"}
+        patterns.append((str(item["pattern"]), fields))
+    CODE_PATTERNS = patterns
+    rules = document.get("point_codes") or {}
+    POINT_CODE_RULES = {
+        "finished_prefixes": [str(item) for item in rules.get("finished_prefixes", [])],
+        "effluent_prefixes": [str(item) for item in rules.get("effluent_prefixes", [])],
+        "effluent_exact": [str(item).upper() for item in rules.get("effluent_exact", [])],
+    }
+    return path
+
+
 def _apply_code(parsed: Signature, code: str) -> bool:
     for pattern, fields in CODE_PATTERNS:
         match = re.match(pattern, code, flags=re.IGNORECASE)
@@ -316,3 +320,6 @@ def _apply_code(parsed: Signature, code: str) -> bool:
             parsed.index = _index_token(match.group(1))
         return True
     return False
+
+
+load_matcher_profile()

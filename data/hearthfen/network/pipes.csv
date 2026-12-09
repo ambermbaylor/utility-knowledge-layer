@@ -1,0 +1,2 @@
+pipe_id,name,from_node,to_node,kind
+HF-PIPE-001,Hearthfen main 001,HF-NODE-001,HF-NODE-002,main
